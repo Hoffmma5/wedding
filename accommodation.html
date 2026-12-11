@@ -24,6 +24,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Cormorant+SC:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=126">
   <script>
+    // Language: a visitor landing on the English site from outside goes to their
+    // language – the one they picked before (localStorage 'lang'), else their
+    // browser's (cs/sk, pt, de). A link straight to /cs/, /pt/ or /de/ is kept.
+    (function () {
+      var here = document.documentElement.lang, want = null;
+      if (here !== 'en' || document.referrer.indexOf(location.origin + '/') === 0) return;
+      try { want = localStorage.getItem('lang'); } catch (e) {}
+      if (!want) {
+        var list = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < list.length && !want; i++) {
+          var c = String(list[i]).slice(0, 2).toLowerCase();
+          if (c === 'sk') c = 'cs';
+          if (['en', 'cs', 'pt', 'de'].indexOf(c) > -1) want = c;
+        }
+      }
+      if (!want || want === here || ['en', 'cs', 'pt', 'de'].indexOf(want) < 0) return;
+      var file = location.pathname.replace(/^\/(cs|pt|de)(\/|$)/, '/').split('/').pop();
+      location.replace('/' + (want === 'en' ? '' : want + '/') + file + location.hash);
+    })();
+  </script>
+  <script>
     (function () {
       var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) {}
@@ -32,6 +53,13 @@
       document.documentElement.dataset.theme = night ? 'night' : 'day';
     })();
   </script>
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://marekandpaulo.com/accommodation.html">
+  <link rel="alternate" hreflang="cs" href="https://marekandpaulo.com/cs/accommodation.html">
+  <link rel="alternate" hreflang="pt" href="https://marekandpaulo.com/pt/accommodation.html">
+  <link rel="alternate" hreflang="de" href="https://marekandpaulo.com/de/accommodation.html">
+  <link rel="alternate" hreflang="x-default" href="https://marekandpaulo.com/accommodation.html">
+  <!-- /hreflang -->
 </head>
 <body>
   <svg class="ico-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".55" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wash" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.4" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".3" result="b"/><feMorphology in="b" operator="erode" radius=".8" result="inner"/><feComposite in="b" in2="inner" operator="out" result="rim"/><feMerge><feMergeNode in="b"/><feMergeNode in="rim"/></feMerge></filter></defs></svg>
@@ -149,10 +177,10 @@
     </nav>
     <p class="foot">Marek &amp; Paulo &middot; 1 &ndash; 3 October 2027 &middot; Algarve</p>
   </footer>
-  <script src="js/site.js?v=15"></script>
-  <script src="js/eggs.js?v=11"></script>
-  <script src="js/gallery.js?v=5"></script>
+  <script src="js/site.js?v=16"></script>
+  <script src="js/eggs.js?v=12"></script>
+  <script src="js/gallery.js?v=6"></script>
   <script src="js/arcgis-common.js?v=3"></script>
-  <script src="js/venue-map.js?v=3"></script>
+  <script src="js/venue-map.js?v=5"></script>
 </body>
 </html>

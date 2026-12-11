@@ -326,9 +326,32 @@ Title case is mixed: mostly lowercase ("the Program", "good to know",
   from check-in Fri 1 Oct 2027 14:00 to check-out Sun 3 Oct 12:00 (Portugal
   time) at the Quinta, with a reminder a week before.
 - **Language buttons** (`.lang`): EN, CZ, DE, PT as small muted text, the
-  chosen one underlined. Only English exists: the choice is remembered
-  (`localStorage` `lang`, `<html data-lang>`) and CZ / DE / PT show a toast
-  in their language saying the version is on its way.
+  current one underlined. Each goes to the same page in that language and
+  remembers the choice (`localStorage` `lang`).
+- **Languages**: English at `/`, Czech at `/cs/`, Portuguese at `/pt/`,
+  German at `/de/`. The translated pages are generated — never edit them:
+  - `tools/i18n.py` holds every page text: `TEXT` (whole texts, alt / title /
+    aria-label / placeholder / meta) and `BLOCKS` (sentences with bold words
+    or a link, as HTML). `tools/make_lang.py` (run by `make_pages.py`) writes
+    the copies with `<html lang>`, `<base href="/">`, links kept in the
+    language, their own `og:url` and `hreflang` links on every page. It stops
+    if a translation is unused and lists any English left over, so a new or
+    changed English text has to get its translations too.
+  - Script texts (RSVP, village messages, map labels, gallery, eggs) sit in a
+    small `T` dictionary at the top of each script, chosen by `<html lang>`.
+    Place names, areas and tips have `name_cs`, `tip_pt`, `area_de` … in
+    `assets/data/places.geojson`; Google Maps links keep the English name.
+  - The ArcGIS maps ignore `<base>`, so their data and icons use full
+    addresses (`new URL(path, document.baseURI)`).
+  - Someone landing on an English page from outside goes to the language
+    they chose before, else their browser's (cs/sk, pt, de). A link straight
+    to `/cs/`, `/pt/` or `/de/` is never redirected.
+  - Tone: Czech "vy", European Portuguese "vocês", German "ihr".
+  - Beth Ellen (the script) has no č ř ě š ž ů, so Czech script headings
+    use words without them: *Slunce* (Weather), *na shledanou* (Sunday),
+    *díky!*, *dobré tipy*, *Co máme rádi*. The village sign reads
+    *Aeroporto* in every translation, like a real Portuguese street sign.
+  - The calendar event and the share picture stay in English.
 - **Link preview**: every page carries Open Graph / Twitter card tags — the
   page title, "We're getting married in Tavira, Algarve, on 1–3 October
   2027 – and we'd love you to be there.", and `assets/og-image.jpg`

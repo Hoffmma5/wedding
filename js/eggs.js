@@ -6,6 +6,12 @@
    - window.toast(text) shows a small message (used by the orange tree on the homepage) */
 (function () {
   'use strict';
+  var T = {
+    en: { fish: 'Sardinhas! The Algarve’s favourite fish.', dance: 'Dance lots', stop: 'Stop the party' },
+    cs: { fish: 'Sardinhas! Nejoblíbenější ryba Algarve.', dance: 'Hodně tančete', stop: 'Ukončit párty' },
+    pt: { fish: 'Sardinhas! O peixe preferido do Algarve.', dance: 'Dancem muito', stop: 'Parar a festa' },
+    de: { fish: 'Sardinhas! Der Lieblingsfisch der Algarve.', dance: 'Tanzt viel', stop: 'Party beenden' }
+  }[(document.documentElement.lang || 'en').slice(0, 2)] || {};
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -63,7 +69,7 @@
       school.appendChild(fish);
     }
     document.body.appendChild(school);
-    window.toast('Sardinhas! The Algarve’s favourite fish.', 4000);
+    window.toast(T.fish, 4000);
     setTimeout(function () { school.remove(); swimming = false; }, (longest + .5) * 1000);
   }
 
@@ -192,13 +198,13 @@
       var words = document.createElement('p');
       words.className = 'disco-words';
       words.setAttribute('aria-hidden', 'true');
-      words.textContent = 'Dance lots';
+      words.textContent = T.dance;
       room.appendChild(words);
 
       var mute = document.createElement('button');
       mute.type = 'button';
       mute.className = 'disco-mute';
-      mute.textContent = 'Stop the party';
+      mute.textContent = T.stop;
       room.appendChild(mute);
 
       document.body.appendChild(room);

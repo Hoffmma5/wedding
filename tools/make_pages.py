@@ -26,6 +26,7 @@ VENUE = """Hotel Rural Quinta do Marco</strong><span>Sítio do Marco, 632A<br>
 import re
 import icons   # tools/icons.py
 import cal_event   # tools/cal_event.py
+import make_lang   # tools/make_lang.py
 
 PAGES = {}
 
@@ -439,6 +440,27 @@ HEAD = """<!doctype html>
   <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Cormorant+SC:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=126">
   <script>
+    // Language: a visitor landing on the English site from outside goes to their
+    // language – the one they picked before (localStorage 'lang'), else their
+    // browser's (cs/sk, pt, de). A link straight to /cs/, /pt/ or /de/ is kept.
+    (function () {{
+      var here = document.documentElement.lang, want = null;
+      if (here !== 'en' || document.referrer.indexOf(location.origin + '/') === 0) return;
+      try {{ want = localStorage.getItem('lang'); }} catch (e) {{}}
+      if (!want) {{
+        var list = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < list.length && !want; i++) {{
+          var c = String(list[i]).slice(0, 2).toLowerCase();
+          if (c === 'sk') c = 'cs';
+          if (['en', 'cs', 'pt', 'de'].indexOf(c) > -1) want = c;
+        }}
+      }}
+      if (!want || want === here || ['en', 'cs', 'pt', 'de'].indexOf(want) < 0) return;
+      var file = location.pathname.replace(/^\/(cs|pt|de)(\/|$)/, '/').split('/').pop();
+      location.replace('/' + (want === 'en' ? '' : want + '/') + file + location.hash);
+    }})();
+  </script>
+  <script>
     (function () {{
       var saved = null;
       try {{ saved = localStorage.getItem('theme'); }} catch (e) {{}}
@@ -472,8 +494,8 @@ HEAD = """<!doctype html>
   </header>
 """
 
-FOOT = """  <script src="js/site.js?v=15"></script>
-  <script src="js/eggs.js?v=11"></script>
+FOOT = """  <script src="js/site.js?v=16"></script>
+  <script src="js/eggs.js?v=12"></script>
 </body>
 </html>
 """
@@ -549,15 +571,15 @@ def main():
         html = HEAD.format(title=title, body_class="", nav=nav(), defs=icons.FILTERS, share=share(title, slug))
         foot = FOOT
         if 'id="rsvp-app"' in body:
-            foot = foot.replace('</body>', '  <script src="js/rsvp-config.js?v=2"></script>\n  <script src="js/rsvp.js?v=1"></script>\n</body>')
+            foot = foot.replace('</body>', '  <script src="js/rsvp-config.js?v=2"></script>\n  <script src="js/rsvp.js?v=3"></script>\n</body>')
         if 'class="gallery"' in body:
-            foot = foot.replace('</body>', '  <script src="js/gallery.js?v=5"></script>\n</body>')
+            foot = foot.replace('</body>', '  <script src="js/gallery.js?v=6"></script>\n</body>')
         if 'id="places-map"' in body or 'id="venue-map"' in body:
             foot = foot.replace('</body>', '  <script src="js/arcgis-common.js?v=3"></script>\n</body>')
         if 'id="places-map"' in body:
-            foot = foot.replace('</body>', '  <script src="js/places-map.js?v=18"></script>\n</body>')
+            foot = foot.replace('</body>', '  <script src="js/places-map.js?v=20"></script>\n</body>')
         if 'id="venue-map"' in body:
-            foot = foot.replace('</body>', '  <script src="js/venue-map.js?v=3"></script>\n</body>')
+            foot = foot.replace('</body>', '  <script src="js/venue-map.js?v=5"></script>\n</body>')
         html += f'  <main class="page inv" style="--topic:{topic}">{body}\n  </main>\n' + street(slug) + foot
         open(f"{slug}.html", "w", encoding="utf-8").write(html)
 
@@ -592,6 +614,7 @@ def main():
     open("index.html", "w", encoding="utf-8", newline="").write(home)
     cal_event.write()
     print("pages written")
+    make_lang.main()                 # the Czech, Portuguese and German copies
 
 
 if __name__ == "__main__":

@@ -6,11 +6,17 @@
   var toggle = document.querySelector('.theme-toggle');
   var menuBtn = document.querySelector('.menu-toggle');
   var links = document.getElementById('nav-links');
+  var T = {
+    en: { day: 'Switch to day', night: 'Switch to night' },
+    cs: { day: 'Přepnout na den', night: 'Přepnout na noc' },
+    pt: { day: 'Mudar para o dia', night: 'Mudar para a noite' },
+    de: { day: 'Zum Tag wechseln', night: 'Zur Nacht wechseln' }
+  }[(root.lang || 'en').slice(0, 2)] || {};
 
   function syncTheme() {
     var night = root.dataset.theme === 'night';
     toggle.setAttribute('aria-pressed', String(night));
-    toggle.setAttribute('aria-label', night ? 'Switch to day' : 'Switch to night');
+    toggle.setAttribute('aria-label', night ? T.day : T.night);
   }
   window.setTheme = function (theme) {
     root.dataset.theme = theme;
@@ -22,33 +28,27 @@
   });
   syncTheme();
 
-  // Language buttons: EN / CZ / DE / PT. Only English exists so far; the choice is
-  // remembered (localStorage 'lang', <html data-lang>) for when it does.
-  var SOON = {
-    cs: 'Česká verze se připravuje – zatím jen v angličtině.',
-    de: 'Die deutsche Version folgt bald – bis dahin auf Englisch.',
-    pt: 'A versão portuguesa está a caminho – por agora, só em inglês.'
-  };
-  var langButtons = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
-  function setLang(lang, announce) {
-    root.dataset.lang = lang;
-    langButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
-    if (announce && SOON[lang] && window.toast) window.toast(SOON[lang], 4000);
+  // Language buttons: EN / CZ / DE / PT. Each language is its own copy of the
+  // site (/, /cs/, /pt/, /de/); a button goes to this same page in that
+  // language and remembers the choice (localStorage 'lang').
+  var lang = (root.lang || 'en').slice(0, 2);
+  function pageFile() {
+    return location.pathname.replace(/^\/(cs|pt|de)(\/|$)/, '/').split('/').pop();
   }
-  var savedLang = 'en';
-  try { savedLang = localStorage.getItem('lang') || 'en'; } catch (e) {}
-  setLang(savedLang, false);
-  langButtons.forEach(function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function (b) {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     b.addEventListener('click', function () {
       try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
-      setLang(b.dataset.lang, true);
+      if (b.dataset.lang === lang) return;
+      location.href = '/' + (b.dataset.lang === 'en' ? '' : b.dataset.lang + '/') + pageFile() + location.hash;
     });
   });
 
   // Mark the current page in the menu
-  var here = location.pathname.split('/').pop() || 'index.html';
+  var here = pageFile() || 'index.html';
   Array.prototype.forEach.call(links.querySelectorAll('a'), function (a) {
-    if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+    var file = (a.getAttribute('href') || '').replace(/^(cs|pt|de)\//, '') || 'index.html';
+    if (file === here) a.setAttribute('aria-current', 'page');
   });
 
   function setMenu(open) {

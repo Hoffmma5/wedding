@@ -6,13 +6,20 @@
   'use strict';
 
   var WM = window.WeddingMaps;
+  var LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  var T = {
+    en: { airport: 'Faro airport', failed: 'The map could not load right now – use the Google Maps button below.' },
+    cs: { airport: 'Letiště Faro', failed: 'Mapu se teď nepodařilo načíst – použijte tlačítko Google Mapy níže.' },
+    pt: { airport: 'Aeroporto de Faro', failed: 'Não foi possível carregar o mapa agora – usem o botão do Google Maps abaixo.' },
+    de: { airport: 'Flughafen Faro', failed: 'Die Karte lädt gerade nicht – nutzt den Google-Maps-Button unten.' }
+  }[LANG] || {};
   var el = document.getElementById('venue-map');
   if (!el || !WM) return;
 
   var HOTEL = { lon: -7.75093, lat: 37.15356 };
   var SPOTS = [
     { name: 'Tavira', lon: -7.6486, lat: 37.1273 },
-    { name: 'Faro airport', lon: -7.9659, lat: 37.0144 }
+    { name: T.airport, lon: -7.9659, lat: 37.0144 }
   ];
   var INK = [75, 75, 49];          // the logo's olive
   var CLAY = [196, 84, 60];        // terracotta dots
@@ -24,7 +31,7 @@
     ]).then(function (m) { build.apply(null, m); }).catch(function (err) {
       console.error('[wedding map]', err);
       el.classList.add('failed');
-      el.textContent = 'The map could not load right now – use the Google Maps button below.';
+      el.textContent = T.failed;
     });
   });
 
@@ -55,7 +62,7 @@
 
     var hotel = new Graphic({
       geometry: point(HOTEL),
-      symbol: { type: 'picture-marker', url: 'assets/logo-mark.png', width: '40px', height: '39px' },
+      symbol: { type: 'picture-marker', url: new URL('assets/logo-mark.png', document.baseURI).href, width: '40px', height: '39px' },
       attributes: { name: 'Hotel Rural Quinta do Marco' },
       popupTemplate: {
         title: 'Hotel Rural Quinta do Marco',

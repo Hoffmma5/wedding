@@ -10,6 +10,25 @@
   if (!app) return;
   var CONFIG = window.RSVP_CONFIG || {};
   var GROUPS = { cz: 'cs', pt: 'pt', friends: 'en' };
+  var LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  var T = {
+    en: { none: 'No name matches – try a shorter search.', fail: 'The guest list could not load. Please try again in a moment.',
+          pick: 'Please choose yes or no.', sending: 'Sending…', error: 'Something went wrong. Please try again, or just send us a message.',
+          send: 'Send', yes: 'We can’t wait to celebrate with you in Tavira!', no: 'We’ll miss you – thank you for letting us know.',
+          demo: ' (Demo: nothing was sent yet.)' },
+    cs: { none: 'Žádné jméno neodpovídá – zkuste kratší hledání.', fail: 'Seznam hostů se nepodařilo načíst. Zkuste to prosím za chvíli znovu.',
+          pick: 'Vyberte prosím ano, nebo ne.', sending: 'Odesílám…', error: 'Něco se pokazilo. Zkuste to prosím znovu, nebo nám prostě napište.',
+          send: 'Odeslat', yes: 'Už se moc těšíme, až to s vámi oslavíme v Taviře!', no: 'Budete nám chybět – díky, že jste nám dali vědět.',
+          demo: ' (Ukázka: zatím se nic neodeslalo.)' },
+    pt: { none: 'Nenhum nome corresponde – tentem uma pesquisa mais curta.', fail: 'Não foi possível carregar a lista de convidados. Tentem de novo daqui a pouco.',
+          pick: 'Escolham sim ou não.', sending: 'A enviar…', error: 'Algo correu mal. Tentem de novo, ou mandem-nos simplesmente uma mensagem.',
+          send: 'Enviar', yes: 'Mal podemos esperar para celebrar convosco em Tavira!', no: 'Vamos ter saudades – obrigado por nos avisarem.',
+          demo: ' (Demonstração: ainda nada foi enviado.)' },
+    de: { none: 'Kein Name passt – versucht eine kürzere Suche.', fail: 'Die Gästeliste konnte nicht geladen werden. Bitte versucht es gleich noch einmal.',
+          pick: 'Bitte wählt ja oder nein.', sending: 'Wird gesendet…', error: 'Da ist etwas schiefgelaufen. Bitte versucht es noch einmal oder schreibt uns einfach.',
+          send: 'Senden', yes: 'Wir können es kaum erwarten, mit euch in Tavira zu feiern!', no: 'Ihr werdet uns fehlen – danke, dass ihr Bescheid gebt.',
+          demo: ' (Demo: Es wurde noch nichts gesendet.)' }
+  }[LANG] || {};
 
   var form = document.getElementById('rsvp-form');
   var list = document.getElementById('rsvp-guests');
@@ -108,10 +127,10 @@
         li.appendChild(b);
         list.appendChild(li);
       });
-      if (!shown.length) guestStatus.textContent = 'No name matches – try a shorter search.';
+      if (!shown.length) guestStatus.textContent = T.none;
     }).catch(function () {
       filter.hidden = true;
-      guestStatus.textContent = 'The guest list could not load. Please try again in a moment.';
+      guestStatus.textContent = T.fail;
     });
   }
 
@@ -132,7 +151,7 @@
     var data = new FormData(form);
     var coming = data.get('coming');
     if (!coming) {
-      status.textContent = 'Please choose yes or no.';
+      status.textContent = T.pick;
       form.querySelector('input[name="coming"]').focus();
       return;
     }
@@ -152,20 +171,20 @@
     }
 
     submit.disabled = true;
-    submit.textContent = 'Sending…';
+    submit.textContent = T.sending;
     // Apps Script sends no CORS headers, so the answer cannot be read
     // ("no-cors"). The request still arrives; a network failure still throws.
     fetch(CONFIG.scriptUrl, { method: 'POST', mode: 'no-cors', body: payload })
       .then(function () { showThanks(coming, false); })
-      .catch(function () { status.textContent = 'Something went wrong. Please try again, or just send us a message.'; })
-      .then(function () { submit.disabled = false; submit.textContent = 'Send'; });
+      .catch(function () { status.textContent = T.error; })
+      .then(function () { submit.disabled = false; submit.textContent = T.send; });
   });
 
   function showThanks(coming, demo) {
     thanksText.textContent = (coming === 'yes'
-      ? 'We can’t wait to celebrate with you in Tavira!'
-      : 'We’ll miss you – thank you for letting us know.') +
-      (demo ? ' (Demo: nothing was sent yet.)' : '');
+      ? T.yes
+      : T.no) +
+      (demo ? T.demo : '');
     showStep('thanks');
   }
 

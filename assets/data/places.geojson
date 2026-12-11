@@ -14,7 +14,10 @@
         "name": "Hotel Quinta do Marco",
         "category": "venue",
         "area": "Santa Catarina da Fonte do Bispo, Tavira",
-        "tip": "Where we celebrate – and your home for the weekend."
+        "tip": "Where we celebrate – and your home for the weekend.",
+        "tip_cs": "Tady slavíme – a tady budete celý víkend bydlet.",
+        "tip_pt": "Onde vamos celebrar – e a vossa casa durante o fim de semana.",
+        "tip_de": "Hier feiern wir – und hier wohnt ihr übers Wochenende."
       }
     },
     {
@@ -30,7 +33,13 @@
         "name": "Praia Fluvial do Pego Fundo",
         "category": "beach",
         "area": "Alcoutim, on the Guadiana",
-        "tip": "A small sandy river beach with fresh water for a change – and a restaurant right there."
+        "tip": "A small sandy river beach with fresh water for a change – and a restaurant right there.",
+        "area_cs": "Alcoutim, u řeky Guadiany",
+        "area_pt": "Alcoutim, no Guadiana",
+        "area_de": "Alcoutim, am Guadiana",
+        "tip_cs": "Malá písečná říční pláž, pro změnu se sladkou vodou – a restaurace hned vedle.",
+        "tip_pt": "Uma pequena praia fluvial de areia, com água doce para variar – e um restaurante mesmo ali.",
+        "tip_de": "Ein kleiner Sandstrand am Fluss, mal mit Süßwasser – und ein Restaurant direkt daneben."
       }
     },
     {
@@ -46,7 +55,10 @@
         "name": "Praia do Barril",
         "category": "beach",
         "area": "Santa Luzia, Tavira",
-        "tip": "Walk across the lagoon or hop on the cute little train – the kids will love it. At the end: a huge beach and the famous anchor cemetery."
+        "tip": "Walk across the lagoon or hop on the cute little train – the kids will love it. At the end: a huge beach and the famous anchor cemetery.",
+        "tip_cs": "Přejděte přes lagunu pěšky nebo se svezte roztomilým vláčkem – děti budou nadšené. Na konci: obrovská pláž a slavný hřbitov kotev.",
+        "tip_pt": "Atravessem a ria a pé ou apanhem o comboiozinho – os miúdos vão adorar. No fim: uma praia enorme e o famoso cemitério das âncoras.",
+        "tip_de": "Lauft über die Lagune oder fahrt mit der niedlichen kleinen Bahn – die Kinder werden es lieben. Am Ende: ein riesiger Strand und der berühmte Ankerfriedhof."
       }
     },
     {
@@ -62,7 +74,10 @@
         "name": "Praia do Ninho de Andorinha",
         "category": "beach",
         "area": "Albufeira",
-        "tip": "A super small beach tucked between the cliffs – our little secret."
+        "tip": "A super small beach tucked between the cliffs – our little secret.",
+        "tip_cs": "Úplně maličká pláž schovaná mezi útesy – naše malé tajemství.",
+        "tip_pt": "Uma praia minúscula escondida entre as falésias – o nosso pequeno segredo.",
+        "tip_de": "Ein winziger Strand versteckt zwischen den Klippen – unser kleines Geheimnis."
       }
     },
     {
@@ -78,7 +93,10 @@
         "name": "Casa Velha",
         "category": "food",
         "area": "Cacela Velha",
-        "tip": "Amazing food: fresh oysters, chouriço and a cold beer with a view over the lagoon."
+        "tip": "Amazing food: fresh oysters, chouriço and a cold beer with a view over the lagoon.",
+        "tip_cs": "Skvělé jídlo: čerstvé ústřice, chouriço a vychlazené pivo s výhledem na lagunu.",
+        "tip_pt": "Comida incrível: ostras frescas, chouriço e uma cerveja fresquinha com vista para a ria.",
+        "tip_de": "Großartiges Essen: frische Austern, Chouriço und ein kaltes Bier mit Blick auf die Lagune."
       }
     },
     {
@@ -94,7 +112,10 @@
         "name": "Copos & Petiscos",
         "category": "food",
         "area": "Albufeira",
-        "tip": "Portuguese tapas (petiscos). One of the very first restaurants we went to together – and we keep coming back."
+        "tip": "Portuguese tapas (petiscos). One of the very first restaurants we went to together – and we keep coming back.",
+        "tip_cs": "Portugalské tapas (petiscos). Jedna z úplně prvních restaurací, kam jsme spolu šli – a pořád se sem vracíme.",
+        "tip_pt": "Petiscos portugueses. Um dos primeiríssimos restaurantes onde fomos juntos – e continuamos a voltar.",
+        "tip_de": "Portugiesische Tapas (Petiscos). Eines der allerersten Restaurants, in denen wir zusammen waren – und wir kommen immer wieder."
       }
     },
     {
@@ -110,7 +131,10 @@
         "name": "O Teodósio",
         "category": "food",
         "area": "Guia, Albufeira",
-        "tip": "They only do one thing: grilled chicken with fries, rice and tomato salad. But they do it unbelievably well."
+        "tip": "They only do one thing: grilled chicken with fries, rice and tomato salad. But they do it unbelievably well.",
+        "tip_cs": "Dělají jen jednu věc: grilované kuře s hranolky, rýží a rajčatovým salátem. Ale dělají ji neuvěřitelně dobře.",
+        "tip_pt": "Só fazem uma coisa: frango assado com batatas fritas, arroz e salada de tomate. Mas fazem-no incrivelmente bem.",
+        "tip_de": "Sie machen nur eine Sache: gegrilltes Hähnchen mit Pommes, Reis und Tomatensalat. Aber die unglaublich gut."
       }
     },
     {
@@ -126,7 +150,10 @@
         "name": "Monterosa Olive Oil",
         "category": "sight",
         "area": "Moncarapacho",
-        "tip": "An olive-oil farm near Moncarapacho. We haven’t been yet – it’s high on our list."
+        "tip": "An olive-oil farm near Moncarapacho. We haven’t been yet – it’s high on our list.",
+        "tip_cs": "Olivová farma u Moncarapacha. Ještě jsme tu nebyli – je vysoko na našem seznamu.",
+        "tip_pt": "Uma quinta de azeite perto de Moncarapacho. Ainda não fomos – está bem no topo da nossa lista.",
+        "tip_de": "Eine Olivenölfarm bei Moncarapacho. Wir waren noch nicht dort – sie steht weit oben auf unserer Liste."
       }
     },
     {
@@ -142,7 +169,13 @@
         "name": "Loulé Market",
         "category": "sight",
         "area": "Loulé",
-        "tip": "Loulé’s market hall, full of local produce. Another one on our to-visit list."
+        "tip": "Loulé’s market hall, full of local produce. Another one on our to-visit list.",
+        "name_cs": "Tržnice v Loulé",
+        "name_pt": "Mercado de Loulé",
+        "name_de": "Markthalle von Loulé",
+        "tip_cs": "Tržnice v Loulé plná místních dobrot. Další místo, kam se teprve chystáme.",
+        "tip_pt": "O mercado de Loulé, cheio de produtos locais. Outro na nossa lista de sítios a visitar.",
+        "tip_de": "Die Markthalle von Loulé voller regionaler Produkte. Noch einer auf unserer Wunschliste."
       }
     },
     {
@@ -158,7 +191,13 @@
         "name": "Kayaking in Albufeira",
         "category": "sight",
         "area": "Albufeira",
-        "tip": "Paddle along the golden cliffs and little caves around Albufeira."
+        "tip": "Paddle along the golden cliffs and little caves around Albufeira.",
+        "name_cs": "Kajaky v Albufeiře",
+        "name_pt": "Caiaque em Albufeira",
+        "name_de": "Kajakfahren in Albufeira",
+        "tip_cs": "Pádlujte podél zlatých útesů a jeskyněk kolem Albufeiry.",
+        "tip_pt": "Remem ao longo das falésias douradas e das pequenas grutas à volta de Albufeira.",
+        "tip_de": "Paddelt an den goldenen Klippen und kleinen Höhlen rund um Albufeira entlang."
       }
     },
     {
@@ -174,7 +213,16 @@
         "name": "Boat trip from Albufeira",
         "category": "sight",
         "area": "Albufeira marina",
-        "tip": "Sail along the coast from Albufeira marina – cliffs, caves and, with a bit of luck, dolphins."
+        "tip": "Sail along the coast from Albufeira marina – cliffs, caves and, with a bit of luck, dolphins.",
+        "name_cs": "Výlet lodí z Albufeiry",
+        "name_pt": "Passeio de barco em Albufeira",
+        "name_de": "Bootstour ab Albufeira",
+        "area_cs": "přístav Albufeira",
+        "area_pt": "Marina de Albufeira",
+        "area_de": "Marina von Albufeira",
+        "tip_cs": "Plujte z přístavu v Albufeiře podél pobřeží – útesy, jeskyně a s trochou štěstí i delfíni.",
+        "tip_pt": "Naveguem ao longo da costa a partir da marina de Albufeira – falésias, grutas e, com um pouco de sorte, golfinhos.",
+        "tip_de": "Segelt von der Marina in Albufeira die Küste entlang – Klippen, Höhlen und mit etwas Glück Delfine."
       }
     },
     {
@@ -190,7 +238,10 @@
         "name": "Aquashow Park",
         "category": "sight",
         "area": "Quarteira",
-        "tip": "A big waterpark in Quarteira with slides for every age. Check the opening dates – waterparks close for the season around autumn."
+        "tip": "A big waterpark in Quarteira with slides for every age. Check the opening dates – waterparks close for the season around autumn.",
+        "tip_cs": "Velký aquapark v Quarteiře se skluzavkami pro každý věk. Ověřte si otevírací dny – aquaparky na podzim zavírají.",
+        "tip_pt": "Um grande parque aquático em Quarteira, com escorregas para todas as idades. Confirmem as datas de abertura – os parques aquáticos fecham por volta do outono.",
+        "tip_de": "Ein großer Wasserpark in Quarteira mit Rutschen für jedes Alter. Prüft die Öffnungszeiten – Wasserparks schließen im Herbst."
       }
     },
     {
@@ -206,7 +257,10 @@
         "name": "Zoomarine",
         "category": "sight",
         "area": "Guia, Albufeira",
-        "tip": "Marine park and waterpark in one, near Guia. Check the opening dates before you go."
+        "tip": "Marine park and waterpark in one, near Guia. Check the opening dates before you go.",
+        "tip_cs": "Mořský park a aquapark v jednom, nedaleko Guie. Před cestou si ověřte otevírací dny.",
+        "tip_pt": "Parque marinho e parque aquático num só, perto da Guia. Confirmem as datas de abertura antes de irem.",
+        "tip_de": "Meerespark und Wasserpark in einem, bei Guia. Prüft vorher die Öffnungszeiten."
       }
     },
     {
@@ -222,7 +276,10 @@
         "name": "Aqualand Algarve",
         "category": "sight",
         "area": "Alcantarilha",
-        "tip": "Waterpark with some seriously big slides, near Alcantarilha. Check the opening dates before you go."
+        "tip": "Waterpark with some seriously big slides, near Alcantarilha. Check the opening dates before you go.",
+        "tip_cs": "Aquapark s pořádně velkými skluzavkami, nedaleko Alcantarilhy. Před cestou si ověřte otevírací dny.",
+        "tip_pt": "Parque aquático com escorregas mesmo grandes, perto de Alcantarilha. Confirmem as datas de abertura antes de irem.",
+        "tip_de": "Wasserpark mit richtig großen Rutschen, bei Alcantarilha. Prüft vorher die Öffnungszeiten."
       }
     },
     {
@@ -238,7 +295,10 @@
         "name": "Slide & Splash",
         "category": "sight",
         "area": "Lagoa",
-        "tip": "One of the Algarve’s classic waterparks, near Lagoa. Check the opening dates before you go."
+        "tip": "One of the Algarve’s classic waterparks, near Lagoa. Check the opening dates before you go.",
+        "tip_cs": "Jeden z klasických aquaparků Algarve, nedaleko Lagoy. Před cestou si ověřte otevírací dny.",
+        "tip_pt": "Um dos parques aquáticos clássicos do Algarve, perto de Lagoa. Confirmem as datas de abertura antes de irem.",
+        "tip_de": "Einer der klassischen Wasserparks der Algarve, bei Lagoa. Prüft vorher die Öffnungszeiten."
       }
     },
     {
@@ -254,7 +314,13 @@
         "name": "Praia do Castelejo",
         "category": "beach",
         "area": "Vila do Bispo, west coast",
-        "tip": "Dark cliffs and a huge, wild beach on the west coast. It’s windy and the Atlantic is properly cold here – swim with care."
+        "tip": "Dark cliffs and a huge, wild beach on the west coast. It’s windy and the Atlantic is properly cold here – swim with care.",
+        "area_cs": "Vila do Bispo, západní pobřeží",
+        "area_pt": "Vila do Bispo, costa oeste",
+        "area_de": "Vila do Bispo, Westküste",
+        "tip_cs": "Tmavé útesy a obrovská divoká pláž na západním pobřeží. Fouká tu a Atlantik je opravdu studený – plavte opatrně.",
+        "tip_pt": "Falésias escuras e uma praia enorme e selvagem na costa oeste. Há vento e o Atlântico aqui é mesmo frio – cuidado a nadar.",
+        "tip_de": "Dunkle Klippen und ein riesiger, wilder Strand an der Westküste. Es ist windig und der Atlantik hier richtig kalt – schwimmt vorsichtig."
       }
     },
     {
@@ -270,7 +336,13 @@
         "name": "Praia da Bordeira",
         "category": "beach",
         "area": "Carrapateira, west coast",
-        "tip": "Endless sand, dunes and a river winding into the sea. A west-coast favourite."
+        "tip": "Endless sand, dunes and a river winding into the sea. A west-coast favourite.",
+        "area_cs": "Carrapateira, západní pobřeží",
+        "area_pt": "Carrapateira, costa oeste",
+        "area_de": "Carrapateira, Westküste",
+        "tip_cs": "Nekonečný písek, duny a řeka, která se klikatí do moře. Náš oblíbenec na západním pobřeží.",
+        "tip_pt": "Areia sem fim, dunas e um rio a serpentear até ao mar. Uma das favoritas da costa oeste.",
+        "tip_de": "Endloser Sand, Dünen und ein Fluss, der sich ins Meer schlängelt. Ein Liebling an der Westküste."
       }
     },
     {
@@ -286,7 +358,13 @@
         "name": "Praia do Amado",
         "category": "beach",
         "area": "Carrapateira, west coast",
-        "tip": "A surfers’ paradise – rent a board or book a lesson and give it a go. The water is cold, the waves are great."
+        "tip": "A surfers’ paradise – rent a board or book a lesson and give it a go. The water is cold, the waves are great.",
+        "area_cs": "Carrapateira, západní pobřeží",
+        "area_pt": "Carrapateira, costa oeste",
+        "area_de": "Carrapateira, Westküste",
+        "tip_cs": "Ráj surfařů – půjčte si prkno nebo si zaplaťte lekci a zkuste to. Voda je studená, vlny skvělé.",
+        "tip_pt": "Um paraíso para surfistas – aluguem uma prancha ou marquem uma aula e experimentem. A água é fria, as ondas são ótimas.",
+        "tip_de": "Ein Surferparadies – leiht euch ein Brett oder bucht eine Stunde und probiert es aus. Das Wasser ist kalt, die Wellen sind toll."
       }
     },
     {
@@ -302,7 +380,13 @@
         "name": "Praia da Amoreira",
         "category": "beach",
         "area": "Aljezur, west coast",
-        "tip": "Where the Aljezur river meets the ocean – calm lagoon on one side, wild Atlantic on the other."
+        "tip": "Where the Aljezur river meets the ocean – calm lagoon on one side, wild Atlantic on the other.",
+        "area_cs": "Aljezur, západní pobřeží",
+        "area_pt": "Aljezur, costa oeste",
+        "area_de": "Aljezur, Westküste",
+        "tip_cs": "Kde se řeka Aljezur potkává s oceánem – na jedné straně klidná laguna, na druhé divoký Atlantik.",
+        "tip_pt": "Onde a ribeira de Aljezur encontra o oceano – lagoa calma de um lado, Atlântico selvagem do outro.",
+        "tip_de": "Wo der Fluss von Aljezur auf den Ozean trifft – auf der einen Seite eine ruhige Lagune, auf der anderen der wilde Atlantik."
       }
     },
     {
@@ -318,7 +402,13 @@
         "name": "Praia de Odeceixe",
         "category": "beach",
         "area": "Odeceixe, west coast",
-        "tip": "A beautiful bay at the river mouth, right on the border of the Algarve and the Alentejo."
+        "tip": "A beautiful bay at the river mouth, right on the border of the Algarve and the Alentejo.",
+        "area_cs": "Odeceixe, západní pobřeží",
+        "area_pt": "Odeceixe, costa oeste",
+        "area_de": "Odeceixe, Westküste",
+        "tip_cs": "Nádherná zátoka u ústí řeky, přímo na hranici Algarve a Alenteja.",
+        "tip_pt": "Uma baía lindíssima na foz do rio, mesmo na fronteira entre o Algarve e o Alentejo.",
+        "tip_de": "Eine wunderschöne Bucht an der Flussmündung, genau an der Grenze zwischen Algarve und Alentejo."
       }
     },
     {
@@ -334,7 +424,13 @@
         "name": "Paddle boarding in Lagos",
         "category": "sight",
         "area": "Ponta da Piedade, Lagos",
-        "tip": "Paddle around the golden rock arches and grottoes of Ponta da Piedade."
+        "tip": "Paddle around the golden rock arches and grottoes of Ponta da Piedade.",
+        "name_cs": "Paddleboard v Lagosu",
+        "name_pt": "Paddle em Lagos",
+        "name_de": "Stand-up-Paddeln in Lagos",
+        "tip_cs": "Pádlujte kolem zlatých skalních oblouků a jeskyní u Ponta da Piedade.",
+        "tip_pt": "Remem à volta dos arcos de rocha dourada e das grutas da Ponta da Piedade.",
+        "tip_de": "Paddelt um die goldenen Felsbögen und Grotten der Ponta da Piedade."
       }
     },
     {
@@ -350,7 +446,10 @@
         "name": "Lagos",
         "category": "sight",
         "area": "Lagos",
-        "tip": "A lovely old town to wander: whitewashed streets, cafés and a buzzing marina."
+        "tip": "A lovely old town to wander: whitewashed streets, cafés and a buzzing marina.",
+        "tip_cs": "Krásné staré město na procházky: bílé uličky, kavárny a rušný přístav.",
+        "tip_pt": "Uma cidade antiga encantadora para passear: ruas caiadas, cafés e uma marina animada.",
+        "tip_de": "Eine schöne Altstadt zum Bummeln: weiß getünchte Gassen, Cafés und ein lebhafter Jachthafen."
       }
     }
   ]

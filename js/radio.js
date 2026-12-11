@@ -4,6 +4,12 @@
    in and out and loops. */
 (function () {
   'use strict';
+  var T = {
+    en: { play: 'Play some fado', stop: 'Stop the fado' },
+    cs: { play: 'Zahrát fado', stop: 'Zastavit fado' },
+    pt: { play: 'Tocar um fado', stop: 'Parar o fado' },
+    de: { play: 'Fado spielen', stop: 'Fado stoppen' }
+  }[(document.documentElement.lang || 'en').slice(0, 2)] || {};
 
   var radio = document.querySelector('.fado-guitar');
   if (!radio) return;
@@ -34,7 +40,7 @@
   function setPlaying(on) {
     radio.classList.toggle('playing', on);
     radio.setAttribute('aria-pressed', String(on));
-    tip.textContent = on ? 'Stop the fado' : 'Play some fado';
+    tip.textContent = on ? T.stop : T.play;
     clearInterval(notesTimer);
     if (on && !reduceMotion) { floatNote(); notesTimer = setInterval(floatNote, 900); }
   }

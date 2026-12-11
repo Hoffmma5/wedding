@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Algarve · Marek &amp; Paulo</title>
+  <meta name="description" content="Vamos casar em Tavira, no Algarve, de 1 a 3 de outubro de 2027 – e adorávamos que estivessem lá.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Marek &amp; Paulo">
+  <meta property="og:title" content="O Algarve · Marek &amp; Paulo">
+  <meta property="og:description" content="Vamos casar em Tavira, no Algarve, de 1 a 3 de outubro de 2027 – e adorávamos que estivessem lá.">
+  <meta property="og:url" content="https://marekandpaulo.com/pt/location.html">
+  <meta property="og:image" content="https://marekandpaulo.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marek &amp; Paulo, 1 a 3 de outubro de 2027, sobre uma aguarela de três casas caiadas do Algarve">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Cormorant+SC:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=126">
+  <script>
+    // Language: a visitor landing on the English site from outside goes to their
+    // language – the one they picked before (localStorage 'lang'), else their
+    // browser's (cs/sk, pt, de). A link straight to /cs/, /pt/ or /de/ is kept.
+    (function () {
+      var here = document.documentElement.lang, want = null;
+      if (here !== 'en' || document.referrer.indexOf(location.origin + '/') === 0) return;
+      try { want = localStorage.getItem('lang'); } catch (e) {}
+      if (!want) {
+        var list = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < list.length && !want; i++) {
+          var c = String(list[i]).slice(0, 2).toLowerCase();
+          if (c === 'sk') c = 'cs';
+          if (['en', 'cs', 'pt', 'de'].indexOf(c) > -1) want = c;
+        }
+      }
+      if (!want || want === here || ['en', 'cs', 'pt', 'de'].indexOf(want) < 0) return;
+      var file = location.pathname.replace(/^\/(cs|pt|de)(\/|$)/, '/').split('/').pop();
+      location.replace('/' + (want === 'en' ? '' : want + '/') + file + location.hash);
+    })();
+  </script>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var night = saved ? saved === 'night'
+        : window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = night ? 'night' : 'day';
+    })();
+  </script>
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://marekandpaulo.com/location.html">
+  <link rel="alternate" hreflang="cs" href="https://marekandpaulo.com/cs/location.html">
+  <link rel="alternate" hreflang="pt" href="https://marekandpaulo.com/pt/location.html">
+  <link rel="alternate" hreflang="de" href="https://marekandpaulo.com/de/location.html">
+  <link rel="alternate" hreflang="x-default" href="https://marekandpaulo.com/location.html">
+  <!-- /hreflang -->
+</head>
+<body>
+  <svg class="ico-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".55" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wash" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.4" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".3" result="b"/><feMorphology in="b" operator="erode" radius=".8" result="inner"/><feComposite in="b" in2="inner" operator="out" result="rim"/><feMerge><feMergeNode in="b"/><feMergeNode in="rim"/></feMerge></filter></defs></svg>
+  <header class="nav">
+    <a class="brand" href="pt/"><span class="mark" aria-hidden="true"></span>Marek &amp; Paulo</a>
+    <nav class="nav-links" id="nav-links" aria-label="Páginas">
+      <a href="pt/">Início</a>
+      <a href="pt/program.html">Programa</a>
+      <a href="pt/accommodation.html">Alojamento</a>
+      <a href="pt/travel.html">Viagem</a>
+      <a href="pt/weather.html">Tempo</a>
+      <a href="pt/location.html">Algarve</a>
+      <a href="pt/map.html">Convidados</a>
+      <a class="nav-cta" href="pt/rsvp.html">RSVP</a>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="cs" lang="cs" aria-label="Čeština" aria-pressed="false">CZ</button>
+        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+        <button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="false">PT</button>
+      </div>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Mudar para a noite">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </header>
+  <main class="page inv" style="--topic:#1f4fa0">
+    <header class="inv-head">
+      <h1 class="script">o Algarve</h1>
+      <p class="sc">O sul de Portugal…</p>
+    </header>
+    <div class="inv-grid flip algarve-intro">
+      <div>
+        <div class="prose">
+          <p>Voltamos ao Algarve todos os verões: praia, piscina e jantares longos com a casa cheia. A porta fica aberta para deixar passar o vento, e ninguém se levanta da mesa antes de três horas.</p>
+          <p>O nosso casamento é perto de <strong>Tavira</strong>, uma pequena cidade onde a vida tem o seu próprio ritmo &ndash; casas caiadas, telhados de terracota, ruas calcetadas e um rio a atravessá-la. Logo ali ao lado: salinas, praias de areia sem fim e o Atlântico.</p>
+          <p>A festa é lá em cima, nas colinas, no <a href="pt/accommodation.html">Hotel Quinta do Marco</a>, a 15 minutos da cidade. Se vierem mais cedo ou ficarem mais tempo, aqui está o Algarve de que tanto gostamos.</p>
+        </div>
+      </div>
+      <figure class="art tile-art">
+        <img class="tile" src="assets/art/tile.webp" alt="" width="640" height="644">
+        <img class="sardine" src="assets/art/sardine.webp" alt="Sardinha" title="Psst, toquem-lhe" tabindex="0" role="button" width="900" height="319">
+      </figure>
+    </div>
+    <section class="inv-section">
+      <header class="inv-head">
+        <h2 class="script">os nossos favoritos</h2>
+        <p class="sc">Praias, comida e o que fazer</p>
+      </header>
+      <div class="prose center">
+        <p>O Algarve está cheio de recantos maravilhosos, com água azul cristalina e restaurantes incríveis. Algumas recomendações são velhas tradições de família a que voltamos quase todos os verões, outras fomos nós que descobrimos – agora juntámo-las todas para as partilhar convosco.</p>
+      </div>
+      <div class="places-app">
+        <div class="places-side">
+          <div class="place-chips" role="group" aria-label="Mostrar no mapa">
+            <button type="button" data-cat="" aria-pressed="true">Tudo</button>
+            <button type="button" data-cat="beach" aria-pressed="false">Praias</button>
+            <button type="button" data-cat="food" aria-pressed="false">Comer e beber</button>
+            <button type="button" data-cat="sight" aria-pressed="false">O que fazer</button>
+          </div>
+          <ul id="places-list" class="places-list" aria-label="Lugares"></ul>
+        </div>
+        <div class="places-map-wrap">
+          <div id="places-map" class="places-map" role="region" aria-label="Mapa dos nossos lugares favoritos no Algarve"></div>
+        </div>
+      </div>
+      <p class="map-credit">Mapa base: <em>Azulejo Complete</em>, de Marek Hoffmann &middot; &copy; colaboradores do OpenStreetMap, Natural Earth</p>
+    </section>
+
+    <section class="inv-section">
+      <header class="inv-head">
+        <h2 class="script">Costa Vicentina</h2>
+        <p class="sc">Têm uns dias a mais? Façam a costa de carro</p>
+      </header>
+      <div class="prose center">
+        <p>De Lagos até Sines: aldeias de pescadores, peixe fresco, falésias enormes e praias selvagens e ventosas. As nossas favoritas são Castelejo, Bordeira, Amado e Odeceixe.</p>
+      </div>
+    </section>
+
+    <details class="inv-section more">
+      <summary>
+        <span class="inv-head">
+          <h2 class="script">pratos a provar</h2>
+          <span class="sc">Comam como os locais</span>
+        </span>
+      </summary>
+      <ul class="dishes">
+        <li><b>Pastel de nata</b><span>o clássico de sempre</span></li>
+        <li><b>Bola de Berlim</b><span>a rainha da praia</span></li>
+        <li><b>Bacalhau com natas</b><span>no forno, bem cremoso</span></li>
+        <li><b>Bacalhau &agrave; Br&aacute;s</b><span>com ovo e batata palha</span></li>
+        <li><b>Polvo &agrave; lagareiro</b><span>polvo assado no forno</span></li>
+        <li><b>Sardinhas &amp; peixe grelhado</b><span>na brasa</span></li>
+        <li><b>Camar&atilde;o ao alho</b><span>com muito alho</span></li>
+        <li><b>Am&ecirc;ijoas &agrave; Bulh&atilde;o Pato</b><span>com alho e coentros</span></li>
+        <li><b>Cataplana</b><span>o prato do Algarve</span></li>
+        <li><b>Arroz de marisco &amp; arroz de tomate</b><span>dois arrozes de conforto</span></li>
+        <li><b>Porco preto</b><span>porco alentejano</span></li>
+      </ul>
+    </details>
+  </main>
+  <footer class="street">
+    <nav class="pager" aria-label="Página anterior e seguinte">
+      <a class="prev" href="pt/weather.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Tempo</a>
+      <a class="street-view" href="pt/" title="Voltar à aldeia" aria-label="Voltar à aldeia">
+      <span class="mark foot-mark" aria-hidden="true"></span>
+      </a>
+      <a class="next" href="pt/map.html">Convidados<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></a>
+    </nav>
+    <p class="foot">Marek &amp; Paulo · 1 a 3 de outubro de 2027 · Algarve</p>
+  </footer>
+  <script src="js/site.js?v=16"></script>
+  <script src="js/eggs.js?v=12"></script>
+  <script src="js/arcgis-common.js?v=3"></script>
+  <script src="js/places-map.js?v=20"></script>
+</body>
+</html>

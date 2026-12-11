@@ -13,14 +13,34 @@
   'use strict';
 
   var WM = window.WeddingMaps;
-  var DATA = 'assets/data/places.geojson';
+  var LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  var T = {
+    en: { beach: 'Beaches', food: 'Eat & drink', sight: 'Things to do', venue: 'The wedding', km: 'km from the Quinta',
+          google: 'See it on Google Maps', failed: 'The map could not load right now – the list has everything.',
+          full: 'Full screen', exitFull: 'Exit full screen' },
+    cs: { beach: 'Pláže', food: 'Jídlo a pití', sight: 'Co podniknout', venue: 'Svatba', km: 'km od Quinty',
+          google: 'Zobrazit v Google Mapách', failed: 'Mapu se teď nepodařilo načíst – v seznamu je ale všechno.',
+          full: 'Celá obrazovka', exitFull: 'Zavřít celou obrazovku' },
+    pt: { beach: 'Praias', food: 'Comer e beber', sight: 'O que fazer', venue: 'O casamento', km: 'km da Quinta',
+          google: 'Ver no Google Maps', failed: 'Não foi possível carregar o mapa agora – a lista tem tudo.',
+          full: 'Ecrã inteiro', exitFull: 'Sair do ecrã inteiro' },
+    de: { beach: 'Strände', food: 'Essen & Trinken', sight: 'Unternehmungen', venue: 'Die Hochzeit', km: 'km von der Quinta',
+          google: 'In Google Maps ansehen', failed: 'Die Karte lädt gerade nicht – in der Liste steht alles.',
+          full: 'Vollbild', exitFull: 'Vollbild beenden' }
+  }[LANG] || {};
+  // A place's text in this page's language: name_cs, area_pt, tip_de … (English if missing)
+  function inLang(p, field) { return p[field + '_' + LANG] || p[field] || ''; }
+  // Full addresses: the ArcGIS SDK loads these itself and ignores <base href="/">,
+  // which the /cs/, /pt/ and /de/ pages rely on
+  function abs(path) { return new URL(path, document.baseURI).href; }
+  var DATA = abs('assets/data/places.geojson');
 
   var CATS = {
     // One family of simple round icons in the page ink (assets/map/*.svg)
-    beach: { label: 'Beaches',      icon: 'assets/map/beach.svg', w: 26, h: 26 },
-    food:  { label: 'Eat & drink',  icon: 'assets/map/food.svg',  w: 26, h: 26 },
-    sight: { label: 'Things to do', icon: 'assets/map/sight.svg', w: 26, h: 26 },
-    venue: { label: 'The wedding',  icon: 'assets/map/venue.svg', w: 30, h: 30 }
+    beach: { label: T.beach, icon: abs('assets/map/beach.svg'), w: 26, h: 26 },
+    food:  { label: T.food, icon: abs('assets/map/food.svg'),  w: 26, h: 26 },
+    sight: { label: T.sight, icon: abs('assets/map/sight.svg'), w: 26, h: 26 },
+    venue: { label: T.venue, icon: abs('assets/map/venue.svg'), w: 30, h: 30 }
   };
 
   var mapEl = document.getElementById('places-map');
@@ -38,7 +58,8 @@
   fetch(DATA).then(function (r) { return r.json(); }).then(function (geo) {
     places = geo.features.map(function (f) {
       var p = f.properties;
-      return { name: p.name, category: p.category, area: p.area, tip: p.tip, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] };
+      return { name: p.name, area: p.area, label: inLang(p, 'name'), where: inLang(p, 'area'), tip: inLang(p, 'tip'),
+               category: p.category, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] };
     });
     renderList();
   });
@@ -51,7 +72,7 @@
     var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
             Math.cos(QUINTA.lat * rad) * Math.cos(lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     var km = 2 * R * Math.asin(Math.sqrt(h));
-    return km < 1 ? '' : (km < 10 ? Math.round(km) : Math.round(km / 5) * 5) + '&nbsp;km from the Quinta';
+    return km < 1 ? '' : (km < 10 ? Math.round(km) : Math.round(km / 5) * 5) + '&nbsp;' + T.km;
   }
 
   // The place itself on Google Maps (reviews, photos, opening hours), found by
@@ -74,8 +95,8 @@
         li.dataset.name = p.name;
         li.innerHTML =
           '<span class="place-icon"><img src="' + c.icon + '" alt="" width="' + c.w + '" height="' + c.h + '"></span>' +
-          '<span class="place-text"><b>' + escapeHtml(p.name) + '</b><span class="place-cat">' + c.label + '</span></span>' +
-          '<span class="place-tip">' + (p.area ? escapeHtml(p.area) + '. ' : '') + escapeHtml(p.tip) + ' <a href="' + onGoogle(p) + '" target="_blank" rel="noopener">See it on Google Maps&nbsp;&nearr;</a></span>';
+          '<span class="place-text"><b>' + escapeHtml(p.label) + '</b><span class="place-cat">' + c.label + '</span></span>' +
+          '<span class="place-tip">' + (p.where ? escapeHtml(p.where) + '. ' : '') + escapeHtml(p.tip) + ' <a href="' + onGoogle(p) + '" target="_blank" rel="noopener">' + T.google + '&nbsp;&nearr;</a></span>';
         li.tabIndex = 0;
         li.setAttribute('role', 'button');
         function pick(e) {
@@ -133,7 +154,7 @@
     ]).then(function (m) { build.apply(null, m); }).catch(function (err) {
       console.error('[wedding map]', err);
       mapEl.classList.add('failed');
-      mapEl.textContent = 'The map could not load right now – the list has everything.';
+      mapEl.textContent = T.failed;
     });
   });
 
@@ -152,19 +173,19 @@
       outFields: ['*'],
       renderer: renderer,
       popupTemplate: {
-        title: '{name}',
+        title: function (e) { return inLang(e.graphic.attributes, 'name'); },
         content: function (e) {
           var a = e.graphic.attributes, g = e.graphic.geometry;
           var c = CATS[a.category] || CATS.sight;
           var div = document.createElement('div');
           div.className = 'place-popup place-popup-' + a.category;
           var dist = a.category === 'venue' ? '' : fromQuinta(g.longitude, g.latitude);
-          var where = [a.area ? escapeHtml(a.area) : '', dist].filter(Boolean).join(' &middot; ');
+          var where = [inLang(a, 'area') ? escapeHtml(inLang(a, 'area')) : '', dist].filter(Boolean).join(' &middot; ');
           div.innerHTML =
             '<span class="pp-cat"><img src="' + c.icon + '" alt="" width="' + c.w + '" height="' + c.h + '">' + c.label + '</span>' +
             (where ? '<span class="pp-where">' + where + '</span>' : '') +
-            '<p>' + escapeHtml(a.tip || '') + '</p>' +
-            '<a class="pp-go" href="' + onGoogle(a) + '" target="_blank" rel="noopener">See it on Google Maps &nearr;</a>';
+            '<p>' + escapeHtml(inLang(a, 'tip')) + '</p>' +
+            '<a class="pp-go" href="' + onGoogle(a) + '" target="_blank" rel="noopener">' + T.google + ' &nearr;</a>';
           return div;
         }
       }
@@ -198,7 +219,7 @@
     function syncBtn() {
       var on = isFull();
       fsBtn.innerHTML = on ? ICON_CLOSE : ICON_OPEN;
-      fsBtn.title = on ? 'Exit full screen' : 'Full screen';
+      fsBtn.title = on ? T.exitFull : T.full;
       fsBtn.setAttribute('aria-label', fsBtn.title);
       fsBtn.setAttribute('aria-pressed', String(on));
     }

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programm · Marek &amp; Paulo</title>
+  <meta name="description" content="Wir heiraten vom 1. bis 3. Oktober 2027 in Tavira an der Algarve – und würden uns riesig freuen, wenn ihr dabei seid.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Marek &amp; Paulo">
+  <meta property="og:title" content="Programm · Marek &amp; Paulo">
+  <meta property="og:description" content="Wir heiraten vom 1. bis 3. Oktober 2027 in Tavira an der Algarve – und würden uns riesig freuen, wenn ihr dabei seid.">
+  <meta property="og:url" content="https://marekandpaulo.com/de/program.html">
+  <meta property="og:image" content="https://marekandpaulo.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marek &amp; Paulo, 1.–3. Oktober 2027, über einem Aquarell mit drei weiß getünchten Häusern an der Algarve">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Cormorant+SC:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=126">
+  <script>
+    // Language: a visitor landing on the English site from outside goes to their
+    // language – the one they picked before (localStorage 'lang'), else their
+    // browser's (cs/sk, pt, de). A link straight to /cs/, /pt/ or /de/ is kept.
+    (function () {
+      var here = document.documentElement.lang, want = null;
+      if (here !== 'en' || document.referrer.indexOf(location.origin + '/') === 0) return;
+      try { want = localStorage.getItem('lang'); } catch (e) {}
+      if (!want) {
+        var list = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < list.length && !want; i++) {
+          var c = String(list[i]).slice(0, 2).toLowerCase();
+          if (c === 'sk') c = 'cs';
+          if (['en', 'cs', 'pt', 'de'].indexOf(c) > -1) want = c;
+        }
+      }
+      if (!want || want === here || ['en', 'cs', 'pt', 'de'].indexOf(want) < 0) return;
+      var file = location.pathname.replace(/^\/(cs|pt|de)(\/|$)/, '/').split('/').pop();
+      location.replace('/' + (want === 'en' ? '' : want + '/') + file + location.hash);
+    })();
+  </script>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var night = saved ? saved === 'night'
+        : window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = night ? 'night' : 'day';
+    })();
+  </script>
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://marekandpaulo.com/program.html">
+  <link rel="alternate" hreflang="cs" href="https://marekandpaulo.com/cs/program.html">
+  <link rel="alternate" hreflang="pt" href="https://marekandpaulo.com/pt/program.html">
+  <link rel="alternate" hreflang="de" href="https://marekandpaulo.com/de/program.html">
+  <link rel="alternate" hreflang="x-default" href="https://marekandpaulo.com/program.html">
+  <!-- /hreflang -->
+</head>
+<body>
+  <svg class="ico-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".55" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wash" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.4" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".3" result="b"/><feMorphology in="b" operator="erode" radius=".8" result="inner"/><feComposite in="b" in2="inner" operator="out" result="rim"/><feMerge><feMergeNode in="b"/><feMergeNode in="rim"/></feMerge></filter></defs></svg>
+  <header class="nav">
+    <a class="brand" href="de/"><span class="mark" aria-hidden="true"></span>Marek &amp; Paulo</a>
+    <nav class="nav-links" id="nav-links" aria-label="Seiten">
+      <a href="de/">Start</a>
+      <a href="de/program.html">Programm</a>
+      <a href="de/accommodation.html">Unterkunft</a>
+      <a href="de/travel.html">Anreise</a>
+      <a href="de/weather.html">Wetter</a>
+      <a href="de/location.html">Algarve</a>
+      <a href="de/map.html">Gäste</a>
+      <a class="nav-cta" href="de/rsvp.html">RSVP</a>
+      <div class="lang" role="group" aria-label="Sprache">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="cs" lang="cs" aria-label="Čeština" aria-pressed="false">CZ</button>
+        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+        <button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="false">PT</button>
+      </div>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Zur Nacht wechseln">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menü">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </header>
+  <main class="page inv" style="--topic:#b66238">
+    <header class="inv-head">
+      <h1 class="script">das Programm</h1>
+      <p class="sc">Drei Tage in Tavira</p>
+    </header>
+    <div class="add-cal">
+      <span class="add-cal-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g class="wash" transform="translate(1.8 1.5)"><rect  x="3.5" y="5" width="17" height="15.5" rx="2"/></g><g class="line"><rect class="f" x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9.2 14.6 2 2 3.8-4"/></g></svg><span class="sc">Im Kalender eintragen</span></span>
+      <span class="add-cal-links">
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Marek%20%26%20Paulo%27s%20wedding&amp;dates=20271001T130000Z%2F20271003T110000Z&amp;location=Hotel%20Rural%20Quinta%20do%20Marco%2C%20S%C3%ADtio%20do%20Marco%20632A%2C%208800-164%20Santa%20Catarina%20da%20Fonte%20do%20Bispo%2C%20Tavira%2C%20Portugal&amp;details=Three%20days%20in%20Tavira%2C%20Algarve.%20Check%20in%20from%2014%3A00%20on%20Friday%2C%20check%20out%20by%2012%3A00%20on%20Sunday.%20Program%2C%20stay%20and%20travel%3A%20https%3A%2F%2Fmarekandpaulo.com%2F" target="_blank" rel="noopener">Google</a>
+        <a href="assets/marek-paulo-wedding.ics" download>Apple</a>
+        <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Marek%20%26%20Paulo%27s%20wedding&amp;startdt=2027-10-01T13%3A00%3A00Z&amp;enddt=2027-10-03T11%3A00%3A00Z&amp;location=Hotel%20Rural%20Quinta%20do%20Marco%2C%20S%C3%ADtio%20do%20Marco%20632A%2C%208800-164%20Santa%20Catarina%20da%20Fonte%20do%20Bispo%2C%20Tavira%2C%20Portugal&amp;body=Three%20days%20in%20Tavira%2C%20Algarve.%20Check%20in%20from%2014%3A00%20on%20Friday%2C%20check%20out%20by%2012%3A00%20on%20Sunday.%20Program%2C%20stay%20and%20travel%3A%20https%3A%2F%2Fmarekandpaulo.com%2F" target="_blank" rel="noopener">Outlook</a>
+      </span>
+    </div>
+
+    <article class="day">
+      <div class="prose">
+        <h2 class="script">Freitag</h2>
+        <p class="sc">Willkommensparty · 01.10.2027</p>
+        <dl class="timetable">
+          <div><dt>14:00</dt><dd>Check-in im Hotel</dd></div>
+          <div><dt>15:00</dt><dd>Zeit am Pool</dd></div>
+          <div><dt>18:00</dt><dd>Willkommensparty</dd></div>
+          <div><dt>19:00</dt><dd>Willkommensdinner</dd></div>
+        </dl>
+      </div>
+      <img class="day-art disco" src="assets/art/disco-ball.webp" alt="Discokugel" title="Dreht sie mal" tabindex="0" role="button" width="337" height="436" style="--art:170px">
+    </article>
+
+    <article class="day full">
+      <div class="prose">
+        <h2 class="script">der Hochzeitstag</h2>
+        <p class="sc">Samstag · 02.10.2027</p>
+        <dl class="timetable">
+          <div><dt>08:00</dt><dd>Morgen-Yoga</dd></div>
+          <div><dt>09:00</dt><dd>Frühstück</dd></div>
+          <div><dt>10:00</dt><dd>Pool-Zumba</dd></div>
+          <div><dt>12:00</dt><dd>Leichtes Mittagessen</dd></div>
+          <div><dt>15:30</dt><dd>Trauung</dd></div>
+          <div><dt>16:00</dt><dd>Cocktailempfang</dd></div>
+          <div><dt>18:00</dt><dd>Hochzeitsdinner</dd></div>
+          <div><dt>21:00</dt><dd>Discoparty</dd></div>
+        </dl>
+      </div>
+      <img src="assets/art/long-table.webp" alt="Aquarell von Gästen an einer langen Tafel" width="1061" height="194" style="width:100%;height:auto">
+    </article>
+
+    <article class="day flip">
+      <div class="prose">
+        <h2 class="script">Sonntag</h2>
+        <p class="sc">Abschied · 03.10.2027</p>
+        <dl class="timetable">
+          <div><dt>10:00</dt><dd>Brunch</dd></div>
+          <div><dt>10:15</dt><dd>Gastgeschenke</dd></div>
+          <div><dt>12:00</dt><dd>Check-out im Hotel</dd></div>
+        </dl>
+        <p class="day-note">Wenn ihr noch etwas länger bleiben möchtet, genießt gern den Pool und alles andere im Hotel, bis es für euch Zeit zum Aufbruch ist!</p>
+      </div>
+      <img class="day-art" src="assets/art/oysters.webp" alt="" width="520" height="522" style="--art:200px">
+    </article>
+  </main>
+  <footer class="street">
+    <nav class="pager" aria-label="Vorherige und nächste Seite">
+      <a class="prev" href="de/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Start</a>
+      <a class="street-view" href="de/" title="Zurück ins Dorf" aria-label="Zurück ins Dorf">
+      <span class="mark foot-mark" aria-hidden="true"></span>
+      </a>
+      <a class="next" href="de/accommodation.html">Unterkunft<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></a>
+    </nav>
+    <p class="foot">Marek &amp; Paulo · 1.–3. Oktober 2027 · Algarve</p>
+  </footer>
+  <script src="js/site.js?v=16"></script>
+  <script src="js/eggs.js?v=12"></script>
+</body>
+</html>

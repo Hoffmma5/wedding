@@ -1,6 +1,50 @@
 /* Homepage: village hotspots, orange tree, party mode, scroll into the story map. */
 (function () {
   'use strict';
+  var LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  var LOCALE = { en: 'en-GB', cs: 'cs-CZ', pt: 'pt-PT', de: 'de-DE' }[LANG] || 'en-GB';
+  var T = {
+    en: { waiting: 'Wherever you are, the Algarve is waiting for you.', finding: 'Finding your way to Tavira…',
+          there: 'You’re already in Tavira! See you at the long table.',
+          far: function (km, dir) { return 'You’re ' + km + ' km from Tavira. Head ' + dir + ' – we’ll keep a seat for you.'; },
+          plane: function (h) { return ' (About ' + h + ' h by plane.)'; },
+          dirs: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'],
+          noProblem: 'No problem – wherever you are, the Algarve is waiting for you.',
+          sun: 'Bring back the Sun', night: 'Turn the night on',
+          lampOff: 'Turn off the street lamp (day mode)', lampOn: 'Light the street lamp (night mode)',
+          juice: 'That’s enough for a glass of fresh orange juice. See you in Tavira!',
+          party: 'Welcome to the party! Eat well, dance lots, love always.', story: 'Our story – ArcGIS StoryMap' },
+    cs: { waiting: 'Ať jste kdekoli, Algarve na vás čeká.', finding: 'Hledám cestu do Taviry…',
+          there: 'Už jste v Taviře! Uvidíme se u dlouhého stolu.',
+          far: function (km, dir) { return 'Jste ' + km + ' km od Taviry. Vydejte se ' + dir + ' – místo vám podržíme.'; },
+          plane: function (h) { return ' (Letadlem asi ' + h + ' h.)'; },
+          dirs: ['na sever', 'na severovýchod', 'na východ', 'na jihovýchod', 'na jih', 'na jihozápad', 'na západ', 'na severozápad'],
+          noProblem: 'Nevadí – ať jste kdekoli, Algarve na vás čeká.',
+          sun: 'Vrátit sluníčko', night: 'Rozsvítit noc',
+          lampOff: 'Zhasnout lampu (denní režim)', lampOn: 'Rozsvítit lampu (noční režim)',
+          juice: 'To stačí na sklenici čerstvého pomerančového džusu. Uvidíme se v Taviře!',
+          party: 'Vítejte na párty! Dobře se najezte, hodně tančete, milujte navždy.', story: 'Náš příběh – ArcGIS StoryMap' },
+    pt: { waiting: 'Estejam onde estiverem, o Algarve está à vossa espera.', finding: 'A procurar o caminho para Tavira…',
+          there: 'Já estão em Tavira! Vemo-nos na mesa comprida.',
+          far: function (km, dir) { return 'Estão a ' + km + ' km de Tavira. Sigam para ' + dir + ' – guardamos-vos um lugar.'; },
+          plane: function (h) { return ' (Cerca de ' + h + ' h de avião.)'; },
+          dirs: ['norte', 'nordeste', 'este', 'sudeste', 'sul', 'sudoeste', 'oeste', 'noroeste'],
+          noProblem: 'Não faz mal – estejam onde estiverem, o Algarve está à vossa espera.',
+          sun: 'Trazer o sol de volta', night: 'Acender a noite',
+          lampOff: 'Apagar o candeeiro (modo dia)', lampOn: 'Acender o candeeiro (modo noite)',
+          juice: 'Já chega para um copo de sumo de laranja fresco. Vemo-nos em Tavira!',
+          party: 'Bem-vindos à festa! Comam bem, dancem muito, amem sempre.', story: 'A nossa história – ArcGIS StoryMap' },
+    de: { waiting: 'Wo auch immer ihr seid, die Algarve wartet auf euch.', finding: 'Wir suchen euren Weg nach Tavira…',
+          there: 'Ihr seid schon in Tavira! Wir sehen uns an der langen Tafel.',
+          far: function (km, dir) { return 'Ihr seid ' + km + ' km von Tavira entfernt. Richtung ' + dir + ' – wir halten euch einen Platz frei.'; },
+          plane: function (h) { return ' (Etwa ' + h + ' Std. mit dem Flugzeug.)'; },
+          dirs: ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'],
+          noProblem: 'Kein Problem – wo auch immer ihr seid, die Algarve wartet auf euch.',
+          sun: 'Die Sonne zurückholen', night: 'Die Nacht anknipsen',
+          lampOff: 'Laterne ausmachen (Tagmodus)', lampOn: 'Laterne anmachen (Nachtmodus)',
+          juice: 'Das reicht für ein Glas frischen Orangensaft. Wir sehen uns in Tavira!',
+          party: 'Willkommen auf der Party! Gut essen, viel tanzen, für immer lieben.', story: 'Unsere Geschichte – ArcGIS StoryMap' }
+  }[LANG] || {};
 
   var hero = document.querySelector('.hero');
   var picture = document.querySelector('.picture');
@@ -86,13 +130,13 @@
     return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
   }
   function compassWord(deg) {
-    return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(deg / 45) % 8];
+    return T.dirs[Math.round(deg / 45) % 8];
   }
 
   function pointHome() {
     var say = window.toast || function () {};
-    if (!navigator.geolocation) { say('Wherever you are, the Algarve is waiting for you.'); return; }
-    say('Finding your way to Tavira…', 2500);
+    if (!navigator.geolocation) { say(T.waiting); return; }
+    say(T.finding, 2500);
     navigator.geolocation.getCurrentPosition(function (pos) {
       var you = { lat: pos.coords.latitude, lon: pos.coords.longitude };
       var km = distanceKm(TAVIRA, you);
@@ -103,11 +147,11 @@
       vaneArrow.classList.add('pointing');
       vaneArrow.style.setProperty('--turn', (turn + 720) + 'deg');
       var msg;
-      if (km < 25) msg = 'You’re already in Tavira! See you at the long table.';
+      if (km < 25) msg = T.there;
       else {
         var nice = km < 100 ? Math.round(km) : Math.round(km / 10) * 10;
-        msg = 'You’re ' + nice.toLocaleString('en-GB') + ' km from Tavira. Head ' + compassWord(toTavira) + ' – we’ll keep a seat for you.';
-        if (km > 500) msg += ' (About ' + Math.max(1, Math.round((km / 800 + .5) * 2) / 2) + ' h by plane.)';
+        msg = T.far(nice.toLocaleString(LOCALE), compassWord(toTavira));
+        if (km > 500) msg += T.plane((Math.max(1, Math.round((km / 800 + .5) * 2) / 2)).toLocaleString(LOCALE));
       }
       say(msg, 7000);
       clearTimeout(homeTimer);
@@ -116,7 +160,7 @@
         vaneArrow.style.removeProperty('--turn');
       }, 9000);
     }, function () {
-      say('No problem – wherever you are, the Algarve is waiting for you.', 4500);
+      say(T.noProblem, 4500);
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
@@ -142,8 +186,8 @@
   var lampTip = lamp.querySelector('.tip');
   function syncLamp() {
     var night = root.dataset.theme === 'night';
-    lampTip.textContent = night ? 'Bring back the Sun' : 'Turn the night on';
-    lamp.setAttribute('aria-label', night ? 'Turn off the street lamp (day mode)' : 'Light the street lamp (night mode)');
+    lampTip.textContent = night ? T.sun : T.night;
+    lamp.setAttribute('aria-label', night ? T.lampOff : T.lampOn);
     lamp.setAttribute('aria-pressed', String(night));
   }
   lamp.addEventListener('click', function () {
@@ -175,7 +219,7 @@
   document.querySelector('.tree').addEventListener('click', function () {
     shaken++;
     if (shaken === 10 && window.toast) {
-      window.toast('That’s enough for a glass of fresh orange juice. See you in Tavira!', 5000);
+      window.toast(T.juice, 5000);
     }
     var o = document.createElement('span');
     var x = 500 + Math.random() * 230;        // canopy, picture pixels
@@ -201,7 +245,7 @@
     try {
       if (!sessionStorage.getItem('partyHello')) {
         sessionStorage.setItem('partyHello', '1');
-        setTimeout(function () { window.toast && window.toast('Welcome to the party! Eat well, dance lots, love always.', 6000); }, 1200);
+        setTimeout(function () { window.toast && window.toast(T.party, 6000); }, 1200);
       }
     } catch (e) {}
   }
@@ -263,7 +307,7 @@
     loaded = true;
     var f = document.createElement('iframe');
     f.src = storyUrl;
-    f.title = 'Our story – ArcGIS StoryMap';
+    f.title = T.story;
     f.allow = 'fullscreen; geolocation';
     f.allowFullscreen = true;
     frame.innerHTML = '';
