@@ -1915,3 +1915,8 @@ h2.script + .sc { margin-top: .75em; }
 /* a short day (three items or fewer) stays in one column */
 .timetable:not(:has(> div:nth-child(4))) { columns: 1; max-width: 340px; }
 .timetable:not(:has(> div:nth-child(4))) > div:last-child { border-bottom: 0; }
+
+/* Program: the Wedding Day (the full-width middle row) sits in the centre -
+   title, date and its two-column timetable */
+.day.full .prose { text-align: center; }
+.day.full .timetable { margin-inline: auto; text-align: left; }
