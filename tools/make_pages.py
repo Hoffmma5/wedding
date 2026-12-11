@@ -513,7 +513,7 @@ def nav():
 WALK = [
     ("index", "Home"),
     ("program", "Program"),
-    ("accommodation", "Stay"),
+    ("accommodation", "Accommodation"),
     ("travel", "Travel"),
     ("weather", "Weather"),
     ("location", "Algarve"),
