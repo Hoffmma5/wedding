@@ -300,16 +300,20 @@ Title case is mixed: mostly lowercase ("the Program", "good to know",
 - **Venue map** (Stay): ArcGIS map of the Quinta.
 - **Dishes to try**: two-column list, name in the ink, muted italic line;
   folded by default.
-- **Timetable** (Program, `dl.timetable`): each day lists its times — the
-  time in small caps in the page ink, what happens in Lora, hairlines
-  between rows. Sunday ends with a muted italic note (`.day-note`).
+- **Program days** (`.days`): Friday, Saturday and Sunday side by side as
+  three equal cards (Saturday, the wedding, a little wider with an ink
+  border), each with a small watercolour (the fado guitar, the disco ball,
+  the oysters), the day in the script, its subtitle and a timetable
+  (`dl.timetable`: time in small caps in the page ink, what happens in Lora,
+  hairlines between rows). Sunday ends with a muted italic note. The long
+  dinner table closes the page as a band. Stacked under 860 px.
 - **RSVP form** (`#rsvp-app`, `js/rsvp.js`): one card, three steps like the
   save-the-date form — the family group (Česká rodina / Família portuguesa
   / Friends who are basically family), the name from `guests.csv`
   (searchable above 8 names), then *Joyfully accept* / *Regretfully decline*
   and an optional note. Answers go to a Google Sheet through
   `apps-script/rsvp.gs`; its web-app address goes into `js/rsvp-config.js`
-  (empty = demo mode, nothing sent). `guests.csv` is public.
+  (connected to the RSVP Google Sheet; empty = demo mode). `guests.csv` is public.
 - **Toast**: Lora italic at the bottom of the screen.
 - **Add to calendar** (Program, `.add-cal`): under the title, an ink-and-wash
   calendar icon, the small-caps label "Add to your calendar" and three pill

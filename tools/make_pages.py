@@ -318,51 +318,48 @@ PAGES["program"] = ("Program", TERRACOTTA, f"""
     </header>
 {ADD_TO_CALENDAR}
 
-    <article class="day">
-      <div class="prose">
+    <div class="days">
+      <article class="day-col">
+        <img class="day-icon" src="assets/art/fado-guitar.webp" alt="" width="227" height="520">
         <h2 class="script">friday</h2>
         <p class="sc">Welcome party &middot; 01.10.2027</p>
-        <dl class="timetable">
-          <div><dt>14:00</dt><dd>Hotel check-in</dd></div>
-          <div><dt>15:00</dt><dd>Pool time</dd></div>
-          <div><dt>18:00</dt><dd>Welcome party</dd></div>
-          <div><dt>19:00</dt><dd>Reception dinner</dd></div>
-        </dl>
-      </div>
-      <img class="day-art disco" src="assets/art/disco-ball.webp" alt="Disco ball" title="Give it a spin" tabindex="0" role="button" width="337" height="436" style="--art:170px">
-    </article>
+          <dl class="timetable">
+            <div><dt>14:00</dt><dd>Hotel check-in</dd></div>
+            <div><dt>15:00</dt><dd>Pool time</dd></div>
+            <div><dt>18:00</dt><dd>Welcome party</dd></div>
+            <div><dt>19:00</dt><dd>Reception dinner</dd></div>
+          </dl>
+      </article>
 
-    <article class="day full">
-      <div class="prose">
-        <h2 class="script">the Wedding Day</h2>
-        <p class="sc">Saturday &middot; 02.10.2027</p>
-        <dl class="timetable">
-          <div><dt>08:00</dt><dd>Morning yoga</dd></div>
-          <div><dt>09:00</dt><dd>Breakfast</dd></div>
-          <div><dt>10:00</dt><dd>Pool Zumba</dd></div>
-          <div><dt>12:00</dt><dd>Light lunch</dd></div>
-          <div><dt>15:30</dt><dd>Ceremony</dd></div>
-          <div><dt>16:00</dt><dd>Cocktail party</dd></div>
-          <div><dt>18:00</dt><dd>Wedding dinner</dd></div>
-          <div><dt>21:00</dt><dd>Disco party</dd></div>
-        </dl>
-      </div>
-      <img src="assets/art/long-table.webp" alt="Watercolour of guests at a long dinner table" width="1061" height="194" style="width:100%;height:auto">
-    </article>
+      <article class="day-col day-main">
+        <img class="day-icon disco" src="assets/art/disco-ball.webp" alt="Disco ball" title="Give it a spin" tabindex="0" role="button" width="337" height="436">
+        <h2 class="script">saturday</h2>
+        <p class="sc">The wedding &middot; 02.10.2027</p>
+          <dl class="timetable">
+            <div><dt>08:00</dt><dd>Morning yoga</dd></div>
+            <div><dt>09:00</dt><dd>Breakfast</dd></div>
+            <div><dt>10:00</dt><dd>Pool Zumba</dd></div>
+            <div><dt>12:00</dt><dd>Light lunch</dd></div>
+            <div><dt>15:30</dt><dd>Ceremony</dd></div>
+            <div><dt>16:00</dt><dd>Cocktail party</dd></div>
+            <div><dt>18:00</dt><dd>Wedding dinner</dd></div>
+            <div><dt>21:00</dt><dd>Disco party</dd></div>
+          </dl>
+      </article>
 
-    <article class="day flip">
-      <div class="prose">
+      <article class="day-col">
+        <img class="day-icon" src="assets/art/oysters.webp" alt="" width="520" height="522">
         <h2 class="script">sunday</h2>
         <p class="sc">Farewell &middot; 03.10.2027</p>
-        <dl class="timetable">
-          <div><dt>10:00</dt><dd>Brunch</dd></div>
-          <div><dt>10:15</dt><dd>Wedding favours</dd></div>
-          <div><dt>12:00</dt><dd>Hotel check-out</dd></div>
-        </dl>
-        <p class="day-note">If you&rsquo;re planning to stay a little longer, feel free to enjoy the hotel&rsquo;s pool and other facilities until it&rsquo;s time for you to leave!</p>
-      </div>
-      <img class="day-art" src="assets/art/oysters.webp" alt="" width="520" height="522" style="--art:200px">
-    </article>""")
+          <dl class="timetable">
+            <div><dt>10:00</dt><dd>Brunch</dd></div>
+            <div><dt>10:15</dt><dd>Wedding favours</dd></div>
+            <div><dt>12:00</dt><dd>Hotel check-out</dd></div>
+          </dl>
+          <p class="day-note">If you&rsquo;re planning to stay a little longer, feel free to enjoy the hotel&rsquo;s pool and other facilities until it&rsquo;s time for you to leave!</p>
+      </article>
+    </div>
+    <figure class="days-band"><img src="assets/art/long-table.webp" alt="Watercolour of guests at a long dinner table" width="1061" height="194"></figure>""")
 
 PAGES["rsvp"] = ("RSVP", OLIVE, """
     <header class="inv-head">
@@ -437,7 +434,7 @@ HEAD = """<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Cormorant+SC:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=118">
+  <link rel="stylesheet" href="css/style.css?v=120">
   <script>
     (function () {{
       var saved = null;
@@ -549,7 +546,7 @@ def main():
         html = HEAD.format(title=title, body_class="", nav=nav(), defs=icons.FILTERS, share=share(title, slug))
         foot = FOOT
         if 'id="rsvp-app"' in body:
-            foot = foot.replace('</body>', '  <script src="js/rsvp-config.js?v=1"></script>\n  <script src="js/rsvp.js?v=1"></script>\n</body>')
+            foot = foot.replace('</body>', '  <script src="js/rsvp-config.js?v=2"></script>\n  <script src="js/rsvp.js?v=1"></script>\n</body>')
         if 'class="gallery"' in body:
             foot = foot.replace('</body>', '  <script src="js/gallery.js?v=5"></script>\n</body>')
         if 'id="places-map"' in body or 'id="venue-map"' in body:
