@@ -1920,3 +1920,8 @@ h2.script + .sc { margin-top: .75em; }
    title, date and its two-column timetable */
 .day.full .prose { text-align: center; }
 .day.full .timetable { margin-inline: auto; text-align: left; }
+/* Friday and Sunday too: their text is centred within its column, next to
+   the picture, which stays where it is */
+.day .prose { text-align: center; }
+.day .timetable { margin-inline: auto; text-align: left; }
+.day .day-note { margin-inline: auto; text-align: center; }
