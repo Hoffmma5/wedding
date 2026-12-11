@@ -1810,3 +1810,94 @@ h2.script + .sc { margin-top: .75em; }
 .fado-guitar img { filter: drop-shadow(calc(var(--u) * -10) calc(var(--u) * 5) calc(var(--u) * 4) rgba(80, 55, 25, .5)); }
 .fado-guitar::after { left: -55%; right: 25%; }
 :root[data-theme="night"] .fado-guitar img { filter: brightness(.72) saturate(.85) drop-shadow(calc(var(--u) * -6) calc(var(--u) * 3) calc(var(--u) * 4) rgba(0, 0, 0, .35)); }
+
+/* =========================================================
+   Program: the timetable of each day - the time in small caps in the
+   page's ink, what happens in Lora, a hairline between rows
+   ========================================================= */
+.timetable { display: grid; margin: 6px 0 0; max-width: 420px; }
+.timetable > div { display: grid; grid-template-columns: 4.2em 1fr; gap: 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.timetable > div:last-child { border-bottom: 0; }
+.timetable dt { font-family: var(--sc); font-weight: 700; font-size: var(--fs-label); letter-spacing: .06em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.timetable dd { margin: 0; }
+.day-note { margin: 16px 0 0; max-width: 460px; font-style: italic; color: var(--muted); }
+@media (max-width: 760px) {
+  .timetable { margin-inline: auto; text-align: left; }
+  .day-note { margin-inline: auto; }
+}
+
+/* Guests: a small heart after the thank-you, in the page's blue */
+.guests-intro .heart { display: inline-block; width: 1em; height: 1em; margin-left: 2px; vertical-align: -.12em; fill: var(--topic-c); }
+
+/* =========================================================
+   RSVP form (js/rsvp.js): one quiet card, three steps -
+   family group, your name, yes / no with an optional note.
+   Built like the save-the-date form.
+   ========================================================= */
+.rsvp {
+  max-width: 560px;
+  margin: clamp(24px, 4vw, 40px) auto 0;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.rsvp-step { display: grid; gap: 14px; }
+.rsvp-step[hidden] { display: none; }
+.rsvp-q { margin: 0 0 4px; font: 600 var(--fs-l) var(--serif); text-align: center; outline: none; }
+.rsvp-q.script { font: 400 clamp(40px, 6vw, 54px) var(--script); color: var(--topic-c); }
+.rsvp-choices { display: grid; gap: 10px; }
+.rsvp-choice {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; min-height: 56px; padding: 14px 18px;
+  font: 400 var(--fs-base) var(--serif); text-align: left; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+  cursor: pointer; transition: border-color .15s, background-color .15s;
+}
+.rsvp-choice:hover { border-color: var(--topic-c); }
+.rsvp-choice .flag { flex: none; width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); }
+.rsvp-choice .flag.heart { width: 22px; height: 22px; margin: 0 4px; box-shadow: none; fill: var(--title); }
+.rsvp-filter { width: 100%; min-height: 44px; padding: 10px 14px; font: 400 var(--fs-base) var(--serif); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.rsvp-guests { margin: 0; padding: 0; list-style: none; max-height: 380px; overflow-y: auto; }
+.rsvp-guest {
+  display: block; width: 100%; min-height: 48px; padding: 12px 6px;
+  font: 400 var(--fs-base) var(--serif); text-align: left; color: var(--text);
+  background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer;
+}
+.rsvp-guest:hover { color: var(--ink); background: color-mix(in srgb, var(--topic-c) 8%, transparent); }
+.rsvp-who { margin: 0; text-align: center; }
+.rsvp-who strong { color: var(--ink); }
+.rsvp-answer { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+.rsvp-answer legend { width: 100%; margin-bottom: 10px; }
+.rsvp-answer label {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 16px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.rsvp-answer label:hover { border-color: var(--topic-c); }
+.rsvp-answer input { width: 18px; height: 18px; accent-color: var(--ink); }
+.rsvp-answer label:has(input:checked) { border-color: var(--ink); background: color-mix(in srgb, var(--topic-c) 12%, var(--bg)); }
+.rsvp-field { display: grid; gap: 6px; }
+.rsvp-field label { font-size: var(--fs-m); }
+.rsvp-field .optional { color: var(--muted); }
+.rsvp-field textarea { width: 100%; padding: 10px 14px; font: 400 var(--fs-base)/1.5 var(--serif); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; resize: vertical; }
+.rsvp :is(input, textarea, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rsvp-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rsvp-status { margin: 0; min-height: 1.2em; text-align: center; font-size: var(--fs-m); color: var(--title); }
+.rsvp-status:empty { display: none; }
+.rsvp-submit {
+  justify-self: center; min-height: 48px; min-width: 160px; padding: 0 32px;
+  font: 600 var(--fs-base) var(--serif); color: #fff; background: var(--title);
+  border: 0; border-radius: 999px; cursor: pointer; transition: opacity .2s;
+}
+.rsvp-submit:hover { opacity: .9; }
+.rsvp-submit:disabled { opacity: .6; cursor: progress; }
+:root[data-theme="night"] .rsvp-submit { color: #1d1f2e; }
+.rsvp-link {
+  justify-self: center; min-height: 44px; padding: 0 6px;
+  font: 400 var(--fs-s) var(--serif); color: var(--ink);
+  background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.rsvp-who .rsvp-link { min-height: 0; padding: 0 0 0 6px; }
+.rsvp-thanks { text-align: center; }
+.rsvp-thanks p { margin: 0; }

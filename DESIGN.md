@@ -300,8 +300,16 @@ Title case is mixed: mostly lowercase ("the Program", "good to know",
 - **Venue map** (Stay): ArcGIS map of the Quinta.
 - **Dishes to try**: two-column list, name in the ink, muted italic line;
   folded by default.
-- **Placeholder** (`p.tbc`): one muted italic line ("Details of the day to
-  follow.", "Reply form to follow.").
+- **Timetable** (Program, `dl.timetable`): each day lists its times — the
+  time in small caps in the page ink, what happens in Lora, hairlines
+  between rows. Sunday ends with a muted italic note (`.day-note`).
+- **RSVP form** (`#rsvp-app`, `js/rsvp.js`): one card, three steps like the
+  save-the-date form — the family group (Česká rodina / Família portuguesa
+  / Friends who are basically family), the name from `guests.csv`
+  (searchable above 8 names), then *Joyfully accept* / *Regretfully decline*
+  and an optional note. Answers go to a Google Sheet through
+  `apps-script/rsvp.gs`; its web-app address goes into `js/rsvp-config.js`
+  (empty = demo mode, nothing sent). `guests.csv` is public.
 - **Toast**: Lora italic at the bottom of the screen.
 - **Add to calendar** (Program, `.add-cal`): under the title, an ink-and-wash
   calendar icon, the small-caps label "Add to your calendar" and three pill
@@ -414,7 +422,7 @@ rather than add.**
 
 Where the current site falls short of the target, roughly by impact:
 
-1. **No working RSVP form.** RSVP is the dark pill in the header on every
+1. ~~**No working RSVP form.**~~ Done: the form is built; it sends once `js/rsvp-config.js` has the Apps Script address. RSVP is the dark pill in the header on every
    page and the coral door on Home — deliberately nowhere else. Still open: the RSVP page
    itself is a placeholder ("Reply form to follow."); it needs a form and
    somewhere for the answers to go.

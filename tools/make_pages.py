@@ -322,10 +322,12 @@ PAGES["program"] = ("Program", TERRACOTTA, f"""
       <div class="prose">
         <h2 class="script">friday</h2>
         <p class="sc">Welcome party &middot; 01.10.2027</p>
-        <ul>
-          <li>Transfer from Faro airport</li>
-          <li>Check in at Hotel Quinta do Marco from 14:00</li>
-        </ul>
+        <dl class="timetable">
+          <div><dt>14:00</dt><dd>Hotel check-in</dd></div>
+          <div><dt>15:00</dt><dd>Pool time</dd></div>
+          <div><dt>18:00</dt><dd>Welcome party</dd></div>
+          <div><dt>19:00</dt><dd>Reception dinner</dd></div>
+        </dl>
       </div>
       <img class="day-art disco" src="assets/art/disco-ball.webp" alt="Disco ball" title="Give it a spin" tabindex="0" role="button" width="337" height="436" style="--art:170px">
     </article>
@@ -334,7 +336,16 @@ PAGES["program"] = ("Program", TERRACOTTA, f"""
       <div class="prose">
         <h2 class="script">the Wedding Day</h2>
         <p class="sc">Saturday &middot; 02.10.2027</p>
-        <p class="tbc">Details of the day to follow.</p>
+        <dl class="timetable">
+          <div><dt>08:00</dt><dd>Morning yoga</dd></div>
+          <div><dt>09:00</dt><dd>Breakfast</dd></div>
+          <div><dt>10:00</dt><dd>Pool Zumba</dd></div>
+          <div><dt>12:00</dt><dd>Light lunch</dd></div>
+          <div><dt>15:30</dt><dd>Ceremony</dd></div>
+          <div><dt>16:00</dt><dd>Cocktail party</dd></div>
+          <div><dt>18:00</dt><dd>Wedding dinner</dd></div>
+          <div><dt>21:00</dt><dd>Disco party</dd></div>
+        </dl>
       </div>
       <img src="assets/art/long-table.webp" alt="Watercolour of guests at a long dinner table" width="1061" height="194" style="width:100%;height:auto">
     </article>
@@ -343,10 +354,12 @@ PAGES["program"] = ("Program", TERRACOTTA, f"""
       <div class="prose">
         <h2 class="script">sunday</h2>
         <p class="sc">Farewell &middot; 03.10.2027</p>
-        <ul>
-          <li>Check out by 12:00</li>
-          <li>Transfer back to Faro airport</li>
-        </ul>
+        <dl class="timetable">
+          <div><dt>10:00</dt><dd>Brunch</dd></div>
+          <div><dt>10:15</dt><dd>Wedding favours</dd></div>
+          <div><dt>12:00</dt><dd>Hotel check-out</dd></div>
+        </dl>
+        <p class="day-note">If you&rsquo;re planning to stay a little longer, feel free to enjoy the hotel&rsquo;s pool and other facilities until it&rsquo;s time for you to leave!</p>
       </div>
       <img class="day-art" src="assets/art/oysters.webp" alt="" width="520" height="522" style="--art:200px">
     </article>""")
@@ -358,7 +371,56 @@ PAGES["rsvp"] = ("RSVP", OLIVE, """
     </header>
     <div class="prose center">
       <p>We&rsquo;d love to celebrate with you in Tavira on <strong>1st, 2nd &amp; 3rd of October 2027</strong>.</p>
-      <p class="tbc">Reply form to follow.</p>
+    </div>
+
+    <div class="rsvp" id="rsvp-app">
+      <!-- Step 1: which part of the family -->
+      <section class="rsvp-step" data-step="group">
+        <p class="rsvp-q">Which part of our big family are you?</p>
+        <div class="rsvp-choices">
+          <button type="button" class="rsvp-choice" data-group="cz" lang="cs"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0l15 10L0 20z" fill="#11457e"/></svg>&#268;esk&aacute; rodina</button>
+          <button type="button" class="rsvp-choice" data-group="pt" lang="pt"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.2" fill="#ffe900"/></svg>Fam&iacute;lia portuguesa</button>
+          <button type="button" class="rsvp-choice" data-group="friends"><svg class="flag heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.7 0 5.7 4 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>Friends who are basically family</button>
+        </div>
+      </section>
+
+      <!-- Step 2: find your name -->
+      <section class="rsvp-step" data-step="name" hidden>
+        <p class="rsvp-q">Find your name</p>
+        <input type="search" id="rsvp-filter" class="rsvp-filter" placeholder="Search for your name" aria-label="Search for your name" autocomplete="off" hidden>
+        <ul class="rsvp-guests" id="rsvp-guests"></ul>
+        <p class="rsvp-status" id="rsvp-guest-status" role="status"></p>
+        <button type="button" class="rsvp-link" data-back="group">&larr; Back</button>
+      </section>
+
+      <!-- Step 3: yes or no, and a note -->
+      <form class="rsvp-step" id="rsvp-form" data-step="answer" hidden novalidate>
+        <p class="rsvp-who"><strong id="rsvp-who-name"></strong> <button type="button" class="rsvp-link" data-back="name">Not you?</button></p>
+        <fieldset class="rsvp-answer">
+          <legend class="rsvp-q">Will you join us?</legend>
+          <label><input type="radio" name="coming" value="yes"><span>Joyfully accept</span></label>
+          <label><input type="radio" name="coming" value="no"><span>Regretfully decline</span></label>
+        </fieldset>
+        <div class="rsvp-field">
+          <label for="rsvp-note">Anything you&rsquo;d like to tell us? <span class="optional">(optional)</span></label>
+          <textarea id="rsvp-note" name="note" rows="3" maxlength="500" placeholder="A hello, an allergy, a song for the dance floor&hellip;"></textarea>
+        </div>
+        <!-- Spam trap: people never see or fill this field -->
+        <div class="rsvp-trap" aria-hidden="true">
+          <label for="rsvp-website">Website</label>
+          <input id="rsvp-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+        <button type="submit" class="rsvp-submit" id="rsvp-submit">Send</button>
+        <button type="button" class="rsvp-link" data-back="name">&larr; Back</button>
+      </form>
+
+      <!-- Thanks -->
+      <section class="rsvp-step rsvp-thanks" data-step="thanks" hidden>
+        <p class="rsvp-q script">thank you!</p>
+        <p id="rsvp-thanks-text"></p>
+        <button type="button" class="rsvp-link" id="rsvp-again">Answer for someone else</button>
+      </section>
     </div>""")
 
 HEAD = """<!doctype html>
@@ -375,7 +437,7 @@ HEAD = """<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Cormorant+SC:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=117">
+  <link rel="stylesheet" href="css/style.css?v=118">
   <script>
     (function () {{
       var saved = null;
@@ -486,6 +548,8 @@ def main():
     for slug, (title, topic, body) in PAGES.items():
         html = HEAD.format(title=title, body_class="", nav=nav(), defs=icons.FILTERS, share=share(title, slug))
         foot = FOOT
+        if 'id="rsvp-app"' in body:
+            foot = foot.replace('</body>', '  <script src="js/rsvp-config.js?v=1"></script>\n  <script src="js/rsvp.js?v=1"></script>\n</body>')
         if 'class="gallery"' in body:
             foot = foot.replace('</body>', '  <script src="js/gallery.js?v=5"></script>\n</body>')
         if 'id="places-map"' in body or 'id="venue-map"' in body:
@@ -504,7 +568,7 @@ def main():
       <p class="sc">Everyone&rsquo;s coming to the Algarve</p>
     </div>
     <div class="guests-intro prose" style="--topic:{BLUE}">
-      <p>Where you&rsquo;re all coming from. Thank you for making the trip.</p>
+      <p>Where you&rsquo;re all coming from &ndash; thank you for making the trip. It means the world to us. <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.7 0 5.7 4 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></p>
     </div>
     <div class="map-embed">
       <iframe src="https://hoffmma5.github.io/wedding-map/" title="Map of where our wedding guests come from" loading="lazy" allow="fullscreen"></iframe>

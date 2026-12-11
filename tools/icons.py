@@ -53,7 +53,7 @@ STRIP = {
 
 STRIP_LABELS = [
     ("program", "Program"),
-    ("accommodation", "Stay"),
+    ("accommodation", "Hotel"),
     ("travel", "Travel"),
     ("weather", "Weather"),
     ("location", "Algarve"),
