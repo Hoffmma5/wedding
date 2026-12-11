@@ -398,12 +398,12 @@ PAGES["rsvp"] = ("RSVP", OLIVE, """
         <p class="rsvp-who"><strong id="rsvp-who-name"></strong> <button type="button" class="rsvp-link" data-back="name">Not you?</button></p>
         <fieldset class="rsvp-answer">
           <legend class="rsvp-q">Will you join us?</legend>
-          <label><input type="radio" name="coming" value="yes"><span>Joyfully accept</span></label>
-          <label><input type="radio" name="coming" value="no"><span>Regretfully decline</span></label>
+          <label><input type="radio" name="coming" value="yes"><span>Yes &ndash; see you in Tavira!</span></label>
+          <label><input type="radio" name="coming" value="no"><span>Sorry, we can&rsquo;t make it</span></label>
         </fieldset>
         <div class="rsvp-field">
           <label for="rsvp-note">Anything you&rsquo;d like to tell us? <span class="optional">(optional)</span></label>
-          <textarea id="rsvp-note" name="note" rows="3" maxlength="500" placeholder="A hello, an allergy, a song for the dance floor&hellip;"></textarea>
+          <textarea id="rsvp-note" name="note" rows="3" maxlength="500"></textarea>
         </div>
         <!-- Spam trap: people never see or fill this field -->
         <div class="rsvp-trap" aria-hidden="true">

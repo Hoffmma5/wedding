@@ -308,8 +308,8 @@ Title case is mixed: mostly lowercase ("the Program", "good to know",
 - **RSVP form** (`#rsvp-app`, `js/rsvp.js`): one card, three steps like the
   save-the-date form — the family group (Česká rodina / Família portuguesa
   / Friends who are basically family), the name from `guests.csv`
-  (searchable above 8 names), then *Joyfully accept* / *Regretfully decline*
-  and an optional note. Answers go to a Google Sheet through
+  (searchable above 8 names), then *Yes – see you in Tavira!* / *Sorry, we can't
+  make it* and an optional note (no placeholder text). Answers go to a Google Sheet through
   `apps-script/rsvp.gs`; its web-app address goes into `js/rsvp-config.js`
   (connected to the RSVP Google Sheet; empty = demo mode). `guests.csv` is public.
 - **Toast**: Lora italic at the bottom of the screen.
