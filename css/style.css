@@ -1902,42 +1902,16 @@ h2.script + .sc { margin-top: .75em; }
 .rsvp-thanks { text-align: center; }
 .rsvp-thanks p { margin: 0; }
 
-/* =========================================================
-   Program: the three days side by side, as three quiet columns of the same
-   build - a small watercolour, the day in the script, its date, the
-   timetable. Saturday, the wedding, in the middle and a little wider.
-   The long dinner table closes the page as a band. Stacked on phones.
-   ========================================================= */
-.days {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(14px, 2.4vw, 28px);
-  align-items: start;
-  margin-top: clamp(8px, 2vw, 16px);
+/* Program: each timetable runs in two columns (read down, then across) so a
+   day is short and the page has less empty space; one column on phones */
+.timetable { display: block; columns: 2; column-gap: clamp(28px, 4vw, 56px); max-width: 600px; }
+.timetable > div { break-inside: avoid; }
+.timetable > div:last-child { border-bottom: 1px solid var(--line); }
+.day.full .timetable { max-width: 680px; }
+@media (max-width: 560px) {
+  .timetable { columns: 1; max-width: 340px; }
+  .timetable > div:last-child { border-bottom: 0; }
 }
-.day-col {
-  display: grid;
-  justify-items: center;
-  padding: clamp(20px, 3vw, 28px) clamp(16px, 2.4vw, 24px);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
-  text-align: center;
-}
-.day-main { border-color: color-mix(in srgb, var(--topic-c) 45%, transparent); }
-.day-icon { display: block; height: 96px; width: auto; max-width: 100%; object-fit: contain; margin-bottom: 6px; }
-.day-icon.disco { transform-origin: 50% 0; }
-.day-col h2.script { font-size: clamp(34px, 3.4vw, 44px); line-height: 1.3; }
-.day-col .script + .sc { margin-top: .5em; margin-bottom: 14px; }
-.day-col .timetable { width: 100%; max-width: 300px; margin: 0; text-align: left; }
-.day-col .timetable > div { grid-template-columns: 3.7em 1fr; gap: 12px; padding: 8px 0; }
-.day-col .day-note { margin: 14px 0 0; font-size: var(--fs-m); line-height: 1.5; text-align: center; }
-.days-band { margin: clamp(28px, 4vw, 44px) 0 0; }
-.days-band img { display: block; width: 100%; height: auto; }
-@media (max-width: 860px) {
-  .days { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
-}
-/* the three cards share one height and line up title by title */
-.days { align-items: stretch; }
-.day-col { align-content: start; }
-@media (max-width: 860px) { .days { align-items: start; } }
+/* a short day (three items or fewer) stays in one column */
+.timetable:not(:has(> div:nth-child(4))) { columns: 1; max-width: 340px; }
+.timetable:not(:has(> div:nth-child(4))) > div:last-child { border-bottom: 0; }
