@@ -305,6 +305,10 @@ Title case is mixed: mostly lowercase ("the Program", "good to know",
   between rows — in two columns read down then across (Saturday 4 + 4,
   Friday 2 + 2); a day of three items or fewer, and every day on phones,
   stays in one column. Sunday ends with a muted italic note (`.day-note`).
+  All three days share the page's centre line: their text is centred over
+  the full width, every two-column timetable is 560 px so Friday's and
+  Saturday's columns line up, and the disco ball (right) and the oysters
+  (left) sit at the side, out of the flow (stacked on phones).
 - **RSVP form** (`#rsvp-app`, `js/rsvp.js`): one card, three steps like the
   save-the-date form — the family group (Česká rodina / Família portuguesa
   / Friends who are basically family), the name from `guests.csv`

@@ -1925,3 +1925,14 @@ h2.script + .sc { margin-top: .75em; }
 .day .prose { text-align: center; }
 .day .timetable { margin-inline: auto; text-align: left; }
 .day .day-note { margin-inline: auto; text-align: center; }
+/* All three days share one centre line - the page's. The text of Friday and
+   Sunday spans the full width (centred like the Wedding Day); their pictures
+   stay at the side, out of the flow (disco ball right, oysters left). */
+@media (min-width: 761px) {
+  .day:not(.full) { position: relative; grid-template-columns: 1fr; }
+  .day:not(.full) > .day-art { position: absolute; top: 50%; translate: 0 -50%; right: 0; margin: 0; }
+  .day.flip > .day-art { right: auto; left: 0; }
+}
+/* the same width for every two-column timetable, so Friday's and
+   Saturday's columns line up under each other */
+.timetable, .day.full .timetable { max-width: 560px; }
