@@ -9,7 +9,7 @@
   var LANG = (document.documentElement.lang || 'en').slice(0, 2);
   var T = {
     en: { airport: 'Faro airport', failed: 'The map could not load right now – use the Google Maps button below.' },
-    cs: { airport: 'Letiště Faro', failed: 'Mapu se teď nepodařilo načíst – použijte tlačítko Google Mapy níže.' },
+    cs: { airport: 'Letiště Faro', failed: 'Mapu se teď nepodařilo načíst, použijte tlačítko Google Mapy níže.' },
     pt: { airport: 'Aeroporto de Faro', failed: 'Não foi possível carregar o mapa agora – usem o botão do Google Maps abaixo.' },
     de: { airport: 'Flughafen Faro', failed: 'Die Karte lädt gerade nicht – nutzt den Google-Maps-Button unten.' }
   }[LANG] || {};

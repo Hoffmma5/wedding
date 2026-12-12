@@ -1936,3 +1936,14 @@ h2.script + .sc { margin-top: .75em; }
 /* the same width for every two-column timetable, so Friday's and
    Saturday's columns line up under each other */
 .timetable, .day.full .timetable { max-width: 560px; }
+
+/* Czech accents the handwritten font lacks (tools/make_lang.py): the plain
+   letter with a tiny handwritten "v" (háček) or "o" (kroužek) above it */
+.acc-hc, .acc-kr { position: relative; }
+.acc-hc::after, .acc-kr::after {
+  position: absolute; left: 52%; top: .92em;
+  transform: translateX(-50%);
+  font-size: .5em; line-height: 1;
+  content: "v";
+}
+.acc-kr::after { content: "o"; top: 1.2em; font-size: .38em; }

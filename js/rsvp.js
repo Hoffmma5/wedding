@@ -16,7 +16,7 @@
           pick: 'Please choose yes or no.', sending: 'Sending…', error: 'Something went wrong. Please try again, or just send us a message.',
           send: 'Send', yes: 'We can’t wait to celebrate with you in Tavira!', no: 'We’ll miss you – thank you for letting us know.',
           demo: ' (Demo: nothing was sent yet.)' },
-    cs: { none: 'Žádné jméno neodpovídá – zkuste kratší hledání.', fail: 'Seznam hostů se nepodařilo načíst. Zkuste to prosím za chvíli znovu.',
+    cs: { none: 'Žádné jméno neodpovídá, zkuste kratší hledání.', fail: 'Seznam hostů se nepodařilo načíst. Zkuste to prosím za chvíli znovu.',
           pick: 'Vyberte prosím ano, nebo ne.', sending: 'Odesílám…', error: 'Něco se pokazilo. Zkuste to prosím znovu, nebo nám prostě napište.',
           send: 'Odeslat', yes: 'Už se moc těšíme, až to s vámi oslavíme v Taviře!', no: 'Budete nám chybět – díky, že jste nám dali vědět.',
           demo: ' (Ukázka: zatím se nic neodeslalo.)' },

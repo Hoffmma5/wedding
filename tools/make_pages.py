@@ -438,7 +438,7 @@ HEAD = """<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Cormorant+SC:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=126">
+  <link rel="stylesheet" href="css/style.css?v=127">
   <script>
     // Language: a visitor landing on the English site from outside goes to their
     // language – the one they picked before (localStorage 'lang'), else their
@@ -571,7 +571,7 @@ def main():
         html = HEAD.format(title=title, body_class="", nav=nav(), defs=icons.FILTERS, share=share(title, slug))
         foot = FOOT
         if 'id="rsvp-app"' in body:
-            foot = foot.replace('</body>', '  <script src="js/rsvp-config.js?v=2"></script>\n  <script src="js/rsvp.js?v=3"></script>\n</body>')
+            foot = foot.replace('</body>', '  <script src="js/rsvp-config.js?v=2"></script>\n  <script src="js/rsvp.js?v=4"></script>\n</body>')
         if 'class="gallery"' in body:
             foot = foot.replace('</body>', '  <script src="js/gallery.js?v=6"></script>\n</body>')
         if 'id="places-map"' in body or 'id="venue-map"' in body:
@@ -579,7 +579,7 @@ def main():
         if 'id="places-map"' in body:
             foot = foot.replace('</body>', '  <script src="js/places-map.js?v=20"></script>\n</body>')
         if 'id="venue-map"' in body:
-            foot = foot.replace('</body>', '  <script src="js/venue-map.js?v=5"></script>\n</body>')
+            foot = foot.replace('</body>', '  <script src="js/venue-map.js?v=6"></script>\n</body>')
         html += f'  <main class="page inv" style="--topic:{topic}">{body}\n  </main>\n' + street(slug) + foot
         open(f"{slug}.html", "w", encoding="utf-8").write(html)
 

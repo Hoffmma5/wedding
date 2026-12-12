@@ -127,7 +127,24 @@ class Translator:
                 out.append(part)
             else:
                 out.append(self.text(part, page))
-        return "".join(out)
+        return script_accents("".join(out))
+
+
+# The handwritten font (Beth Ellen) has no č ř š ž ě ň ť ď ů: in a script
+# heading such a letter becomes its plain letter with the accent drawn on top
+# (css .acc-hc / .acc-kr), and the heading keeps the real word for screen readers.
+ACC = {"č": "c", "ř": "r", "š": "s", "ž": "z", "ě": "e", "ň": "n", "ť": "t", "ď": "d", "ů": "u"}
+
+
+def script_accents(html):
+    def fix(m):
+        open_tag, text, close = m.group(1), m.group(3), m.group(4)
+        if not any(c in ACC for c in text):
+            return m.group(0)
+        drawn = "".join(f'<span class="acc-{"kr" if c == "ů" else "hc"}" aria-hidden="true">{ACC[c]}</span>'
+                        if c in ACC else c for c in text)
+        return f'{open_tag[:-1]} aria-label="{text}">{drawn}{close}'
+    return re.sub(r'(<(h1|h2|h3|p)\b[^>]*class="[^"]*\bscript\b[^"]*"[^>]*>)([^<]*)(</\2>)', fix, html)
 
 
 def main():

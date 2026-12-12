@@ -15,7 +15,7 @@
         "category": "venue",
         "area": "Santa Catarina da Fonte do Bispo, Tavira",
         "tip": "Where we celebrate – and your home for the weekend.",
-        "tip_cs": "Tady slavíme – a tady budete celý víkend bydlet.",
+        "tip_cs": "Tady slavíme a tady budete celý víkend bydlet.",
         "tip_pt": "Onde vamos celebrar – e a vossa casa durante o fim de semana.",
         "tip_de": "Hier feiern wir – und hier wohnt ihr übers Wochenende."
       }
@@ -37,7 +37,7 @@
         "area_cs": "Alcoutim, u řeky Guadiany",
         "area_pt": "Alcoutim, no Guadiana",
         "area_de": "Alcoutim, am Guadiana",
-        "tip_cs": "Malá písečná říční pláž, pro změnu se sladkou vodou – a restaurace hned vedle.",
+        "tip_cs": "Malá písečná říční pláž, pro změnu se sladkou vodou, a restaurace hned vedle.",
         "tip_pt": "Uma pequena praia fluvial de areia, com água doce para variar – e um restaurante mesmo ali.",
         "tip_de": "Ein kleiner Sandstrand am Fluss, mal mit Süßwasser – und ein Restaurant direkt daneben."
       }
@@ -56,7 +56,7 @@
         "category": "beach",
         "area": "Santa Luzia, Tavira",
         "tip": "Walk across the lagoon or hop on the cute little train – the kids will love it. At the end: a huge beach and the famous anchor cemetery.",
-        "tip_cs": "Přejděte přes lagunu pěšky nebo se svezte roztomilým vláčkem – děti budou nadšené. Na konci: obrovská pláž a slavný hřbitov kotev.",
+        "tip_cs": "Přejděte přes lagunu pěšky nebo se svezte roztomilým vláčkem, děti budou nadšené. Na konci čeká obrovská pláž a slavný hřbitov kotev.",
         "tip_pt": "Atravessem a ria a pé ou apanhem o comboiozinho – os miúdos vão adorar. No fim: uma praia enorme e o famoso cemitério das âncoras.",
         "tip_de": "Lauft über die Lagune oder fahrt mit der niedlichen kleinen Bahn – die Kinder werden es lieben. Am Ende: ein riesiger Strand und der berühmte Ankerfriedhof."
       }
@@ -75,7 +75,7 @@
         "category": "beach",
         "area": "Albufeira",
         "tip": "A super small beach tucked between the cliffs – our little secret.",
-        "tip_cs": "Úplně maličká pláž schovaná mezi útesy – naše malé tajemství.",
+        "tip_cs": "Úplně maličká pláž schovaná mezi útesy. Naše malé tajemství.",
         "tip_pt": "Uma praia minúscula escondida entre as falésias – o nosso pequeno segredo.",
         "tip_de": "Ein winziger Strand versteckt zwischen den Klippen – unser kleines Geheimnis."
       }
@@ -113,7 +113,7 @@
         "category": "food",
         "area": "Albufeira",
         "tip": "Portuguese tapas (petiscos). One of the very first restaurants we went to together – and we keep coming back.",
-        "tip_cs": "Portugalské tapas (petiscos). Jedna z úplně prvních restaurací, kam jsme spolu šli – a pořád se sem vracíme.",
+        "tip_cs": "Portugalské tapas (petiscos). Jedna z úplně prvních restaurací, kam jsme spolu šli, a pořád se sem vracíme.",
         "tip_pt": "Petiscos portugueses. Um dos primeiríssimos restaurantes onde fomos juntos – e continuamos a voltar.",
         "tip_de": "Portugiesische Tapas (Petiscos). Eines der allerersten Restaurants, in denen wir zusammen waren – und wir kommen immer wieder."
       }
@@ -151,7 +151,7 @@
         "category": "sight",
         "area": "Moncarapacho",
         "tip": "An olive-oil farm near Moncarapacho. We haven’t been yet – it’s high on our list.",
-        "tip_cs": "Olivová farma u Moncarapacha. Ještě jsme tu nebyli – je vysoko na našem seznamu.",
+        "tip_cs": "Olivová farma u Moncarapacha. Ještě jsme tu nebyli, ale je vysoko na našem seznamu.",
         "tip_pt": "Uma quinta de azeite perto de Moncarapacho. Ainda não fomos – está bem no topo da nossa lista.",
         "tip_de": "Eine Olivenölfarm bei Moncarapacho. Wir waren noch nicht dort – sie steht weit oben auf unserer Liste."
       }
@@ -220,7 +220,7 @@
         "area_cs": "přístav Albufeira",
         "area_pt": "Marina de Albufeira",
         "area_de": "Marina von Albufeira",
-        "tip_cs": "Plujte z přístavu v Albufeiře podél pobřeží – útesy, jeskyně a s trochou štěstí i delfíni.",
+        "tip_cs": "Plujte z přístavu v Albufeiře podél pobřeží: útesy, jeskyně a s trochou štěstí i delfíni.",
         "tip_pt": "Naveguem ao longo da costa a partir da marina de Albufeira – falésias, grutas e, com um pouco de sorte, golfinhos.",
         "tip_de": "Segelt von der Marina in Albufeira die Küste entlang – Klippen, Höhlen und mit etwas Glück Delfine."
       }
@@ -239,7 +239,7 @@
         "category": "sight",
         "area": "Quarteira",
         "tip": "A big waterpark in Quarteira with slides for every age. Check the opening dates – waterparks close for the season around autumn.",
-        "tip_cs": "Velký aquapark v Quarteiře se skluzavkami pro každý věk. Ověřte si otevírací dny – aquaparky na podzim zavírají.",
+        "tip_cs": "Velký aquapark v Quarteiře se skluzavkami pro každý věk. Ověřte si otevírací dny, aquaparky na podzim zavírají.",
         "tip_pt": "Um grande parque aquático em Quarteira, com escorregas para todas as idades. Confirmem as datas de abertura – os parques aquáticos fecham por volta do outono.",
         "tip_de": "Ein großer Wasserpark in Quarteira mit Rutschen für jedes Alter. Prüft die Öffnungszeiten – Wasserparks schließen im Herbst."
       }
@@ -318,7 +318,7 @@
         "area_cs": "Vila do Bispo, západní pobřeží",
         "area_pt": "Vila do Bispo, costa oeste",
         "area_de": "Vila do Bispo, Westküste",
-        "tip_cs": "Tmavé útesy a obrovská divoká pláž na západním pobřeží. Fouká tu a Atlantik je opravdu studený – plavte opatrně.",
+        "tip_cs": "Tmavé útesy a obrovská divoká pláž na západním pobřeží. Fouká tu a Atlantik je opravdu studený, tak plavte opatrně.",
         "tip_pt": "Falésias escuras e uma praia enorme e selvagem na costa oeste. Há vento e o Atlântico aqui é mesmo frio – cuidado a nadar.",
         "tip_de": "Dunkle Klippen und ein riesiger, wilder Strand an der Westküste. Es ist windig und der Atlantik hier richtig kalt – schwimmt vorsichtig."
       }
@@ -362,7 +362,7 @@
         "area_cs": "Carrapateira, západní pobřeží",
         "area_pt": "Carrapateira, costa oeste",
         "area_de": "Carrapateira, Westküste",
-        "tip_cs": "Ráj surfařů – půjčte si prkno nebo si zaplaťte lekci a zkuste to. Voda je studená, vlny skvělé.",
+        "tip_cs": "Ráj surfařů. Půjčte si prkno nebo si zaplaťte lekci a zkuste to. Voda je studená, vlny skvělé.",
         "tip_pt": "Um paraíso para surfistas – aluguem uma prancha ou marquem uma aula e experimentem. A água é fria, as ondas são ótimas.",
         "tip_de": "Ein Surferparadies – leiht euch ein Brett oder bucht eine Stunde und probiert es aus. Das Wasser ist kalt, die Wellen sind toll."
       }
@@ -384,7 +384,7 @@
         "area_cs": "Aljezur, západní pobřeží",
         "area_pt": "Aljezur, costa oeste",
         "area_de": "Aljezur, Westküste",
-        "tip_cs": "Kde se řeka Aljezur potkává s oceánem – na jedné straně klidná laguna, na druhé divoký Atlantik.",
+        "tip_cs": "Kde se řeka Aljezur potkává s oceánem: na jedné straně klidná laguna, na druhé divoký Atlantik.",
         "tip_pt": "Onde a ribeira de Aljezur encontra o oceano – lagoa calma de um lado, Atlântico selvagem do outro.",
         "tip_de": "Wo der Fluss von Aljezur auf den Ozean trifft – auf der einen Seite eine ruhige Lagune, auf der anderen der wilde Atlantik."
       }

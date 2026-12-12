@@ -346,10 +346,14 @@ Title case is mixed: mostly lowercase ("the Program", "good to know",
   - Someone landing on an English page from outside goes to the language
     they chose before, else their browser's (cs/sk, pt, de). A link straight
     to `/cs/`, `/pt/` or `/de/` is never redirected.
-  - Tone: Czech "vy", European Portuguese "vocês", German "ihr".
-  - Beth Ellen (the script) has no č ř ě š ž ů, so Czech script headings
-    use words without them: *Slunce* (Weather), *na shledanou* (Sunday),
-    *díky!*, *dobré tipy*, *Co máme rádi*. The village sign reads
+  - Tone: Czech "vy", European Portuguese "vocês", German "ihr". Czech
+    avoids dashes where a comma or full stop will do; the Algarve page's
+    Czech text uses the printed invitation's wording.
+  - Beth Ellen (the script) has no č ř ě š ž ň ť ď ů. In script headings
+    `make_lang.py` writes the plain letter in a span (`.acc-hc` / `.acc-kr`)
+    and CSS draws the accent above it as a tiny handwritten "v" or "o"
+    (*Počasí*, *neděle*, *může se hodit*); the heading's `aria-label`
+    keeps the real word. The village sign reads
     *Aeroporto* in every translation, like a real Portuguese street sign.
   - The calendar event and the share picture stay in English.
 - **Link preview**: every page carries Open Graph / Twitter card tags — the
